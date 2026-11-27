@@ -2,10 +2,15 @@
 
 이 저장소는 냐크로 APK 및 최신 버전 정보를 제공합니다.
 
-현재 배포 버전: **1.2.43** (버전 코드 64)
+현재 배포 버전: **1.2.46** (버전 코드 67)
 
 - [최신 APK 다운로드](https://raw.githubusercontent.com/cjsrnsz12/-/main/AbyssHelper-latest.apk)
 - [업데이트 정보](https://raw.githubusercontent.com/cjsrnsz12/-/main/latest.json)
+
+## 1.2.46 탭 S7 어비스 파티 재입장
+
+- 상단 어비스 제목이 가려지면 주간 공략 결과와 주간 전리품 제목으로 목록을 확인합니다.
+- 설정한 던전의 카드 위치를 찾아 재입장을 이어갑니다.
 
 ## 1.2.43 오류 기록과 관리자 보관함
 
