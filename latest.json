@@ -1,19 +1,19 @@
 {
-  "versionCode": 64,
-  "versionName": "1.2.43",
+  "versionCode": 67,
+  "versionName": "1.2.46",
   "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/main/AbyssHelper-latest.apk",
-  "releaseType": "major",
-  "updateType": "major",
-  "headline": "오류 기록과 관리자 보관함",
-  "features": [
-    "오류 기록 저장 및 동의한 기기에서 자동 전송",
-    "관리자 오류 보관함"
-  ],
+  "releaseType": "fix",
+  "updateType": "fix",
+  "headline": "탭 S7 어비스 파티 재입장 수정",
+  "features": [],
   "highlights": [
-    "오류 기록 저장 및 동의한 기기에서 자동 전송",
-    "관리자 오류 보관함"
+    "갤럭시 탭 S7 어비스 파티 재입장 시 던전 목록 인식 개선",
+    "어비스 제목이 가려져도 선택한 던전 카드 확인"
   ],
   "improvements": [],
-  "fixes": [],
-  "releaseNotes": "오류 기록 저장 및 동의한 기기에서 자동 전송\n\n관리자 오류 보관함"
+  "fixes": [
+    "갤럭시 탭 S7 어비스 파티 재입장 시 던전 목록 인식 개선",
+    "어비스 제목이 가려져도 선택한 던전 카드 확인"
+  ],
+  "releaseNotes": "갤럭시 탭 S7 어비스 파티 재입장 시 던전 목록 인식 개선\n\n어비스 제목이 가려져도 선택한 던전 카드 확인"
 }
