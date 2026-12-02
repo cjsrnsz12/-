@@ -1,19 +1,21 @@
 {
-  "versionCode": 67,
-  "versionName": "1.2.46",
+  "versionCode": 68,
+  "versionName": "1.2.47",
   "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/main/AbyssHelper-latest.apk",
   "releaseType": "fix",
   "updateType": "fix",
-  "headline": "탭 S7 어비스 파티 재입장 수정",
+  "headline": "Y700 5세대 화면 인식 개선",
   "features": [],
   "highlights": [
-    "갤럭시 탭 S7 어비스 파티 재입장 시 던전 목록 인식 개선",
-    "어비스 제목이 가려져도 선택한 던전 카드 확인"
+    "협동 미션 완료 확인 버튼 처리",
+    "Y700 5세대 전멸 후 미니맵 옆 나가기 인식 개선",
+    "음식 아이콘 없이도 첫 시작 메뉴 열기"
   ],
   "improvements": [],
   "fixes": [
-    "갤럭시 탭 S7 어비스 파티 재입장 시 던전 목록 인식 개선",
-    "어비스 제목이 가려져도 선택한 던전 카드 확인"
+    "협동 미션 완료 확인 버튼 처리",
+    "Y700 5세대 전멸 후 미니맵 옆 나가기 인식 개선",
+    "음식 아이콘 없이도 첫 시작 메뉴 열기"
   ],
-  "releaseNotes": "갤럭시 탭 S7 어비스 파티 재입장 시 던전 목록 인식 개선\n\n어비스 제목이 가려져도 선택한 던전 카드 확인"
+  "releaseNotes": "협동 미션 완료 확인 버튼 처리\n\nY700 5세대 전멸 후 미니맵 옆 나가기 인식 개선\n\n음식 아이콘 없이도 첫 시작 메뉴 열기"
 }
