@@ -2,10 +2,14 @@
 
 이 저장소는 냐크로 APK 및 최신 버전 정보를 제공합니다.
 
-현재 배포 버전: **1.2.46** (버전 코드 67)
+현재 배포 버전: **1.2.47** (버전 코드 68)
 
 - [최신 APK 다운로드](https://raw.githubusercontent.com/cjsrnsz12/-/main/AbyssHelper-latest.apk)
 - [업데이트 정보](https://raw.githubusercontent.com/cjsrnsz12/-/main/latest.json)
+
+## 1.2.47 Y700 5세대 화면 인식 개선
+
+- 협동 미션 완료 확인, 전멸 후 나가기, 첫 시작 메뉴 인식을 개선했습니다.
 
 ## 1.2.46 탭 S7 어비스 파티 재입장
 
