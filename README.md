@@ -2,10 +2,14 @@
 
 이 저장소는 냐크로 APK 및 최신 버전 정보를 제공합니다.
 
-현재 배포 버전: **1.2.58** (버전 코드 79)
+현재 배포 버전: **1.2.59** (버전 코드 80)
 
-- [최신 APK 다운로드](https://raw.githubusercontent.com/cjsrnsz12/-/main/AbyssHelper-latest.apk)
+- [최신 APK 다운로드](https://raw.githubusercontent.com/cjsrnsz12/-/2fa3bbb31df88bb690a7520aa931d49c14fcf809/AbyssHelper-latest.apk)
 - [업데이트 정보](https://raw.githubusercontent.com/cjsrnsz12/-/main/latest.json)
+
+## 1.2.59 앱 내부 검붉은 배경 적용
+
+- 어두운 테마의 앱 내부 배경과 카드를 검붉은색으로 변경했습니다.
 
 ## 1.2.58 어비스 시즌3 던전 3종 지원
 
