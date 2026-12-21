@@ -1,17 +1,17 @@
 {
-  "versionCode": 80,
-  "versionName": "1.2.59",
-  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/2fa3bbb31df88bb690a7520aa931d49c14fcf809/AbyssHelper-latest.apk",
+  "versionCode": 82,
+  "versionName": "1.2.61",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/a7cc730f1ed137d3815fc5b4adebd2656cb53fc8/AbyssHelper-latest.apk",
   "releaseType": "improvement",
   "updateType": "improvement",
-  "headline": "앱 내부 검붉은 배경 적용",
+  "headline": "시즌3 앱 아이콘 변경",
   "features": [],
   "highlights": [
-    "어두운 테마의 앱 내부 배경과 카드를 검붉은색으로 변경했습니다."
+    "검붉은 시즌3 앱 아이콘에 기존 냐크로의 은빛 검과 보라색 아치 문양을 적용했습니다."
   ],
   "improvements": [
-    "어두운 테마의 앱 내부 배경과 카드를 검붉은색으로 변경했습니다."
+    "검붉은 시즌3 앱 아이콘에 기존 냐크로의 은빛 검과 보라색 아치 문양을 적용했습니다."
   ],
   "fixes": [],
-  "releaseNotes": "어두운 테마의 앱 내부 배경과 카드를 검붉은색으로 변경했습니다."
+  "releaseNotes": "검붉은 시즌3 앱 아이콘에 기존 냐크로의 은빛 검과 보라색 아치 문양을 적용했습니다."
 }
