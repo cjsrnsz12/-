@@ -2,10 +2,14 @@
 
 이 저장소는 냐크로 APK 및 최신 버전 정보를 제공합니다.
 
-현재 배포 버전: **1.2.59** (버전 코드 80)
+현재 배포 버전: **1.2.61** (버전 코드 82)
 
-- [최신 APK 다운로드](https://raw.githubusercontent.com/cjsrnsz12/-/2fa3bbb31df88bb690a7520aa931d49c14fcf809/AbyssHelper-latest.apk)
+- [최신 APK 다운로드](https://raw.githubusercontent.com/cjsrnsz12/-/a7cc730f1ed137d3815fc5b4adebd2656cb53fc8/AbyssHelper-latest.apk)
 - [업데이트 정보](https://raw.githubusercontent.com/cjsrnsz12/-/main/latest.json)
+
+## 1.2.61 시즌3 앱 아이콘 변경
+
+- 검붉은 시즌3 앱 아이콘에 기존 냐크로의 은빛 검과 보라색 아치 문양을 적용했습니다.
 
 ## 1.2.59 앱 내부 검붉은 배경 적용
 
