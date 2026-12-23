@@ -1,19 +1,17 @@
 {
-  "versionCode": 82,
-  "versionName": "1.2.61",
-  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/a7cc730f1ed137d3815fc5b4adebd2656cb53fc8/AbyssHelper-latest.apk",
+  "versionCode": 83,
+  "versionName": "1.2.62",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/f0c7b4ddc1e85fe8c1a31fa4d1c78bba82cd9cda/AbyssHelper-latest.apk",
   "releaseType": "improvement",
   "updateType": "improvement",
-  "headline": "시즌3 앱 아이콘 변경",
+  "headline": "모바일·PC 공통 고양이 아이콘",
   "features": [],
   "highlights": [
-    "검붉은 시즌3 앱 아이콘에 기존 냐크로의 은빛 검과 보라색 아치 문양을 적용했습니다.",
-    "1.2.60 · 검붉은 그라데이션 배경에 아이보리 문양과 ‘SEASON 3’ 글자를 넣은 앱 아이콘을 적용했습니다."
+    "검붉은 배경과 밝은 고양이 문양을 모바일·PC 공통 아이콘으로 적용했습니다."
   ],
   "improvements": [
-    "검붉은 시즌3 앱 아이콘에 기존 냐크로의 은빛 검과 보라색 아치 문양을 적용했습니다.",
-    "1.2.60 · 검붉은 그라데이션 배경에 아이보리 문양과 ‘SEASON 3’ 글자를 넣은 앱 아이콘을 적용했습니다."
+    "검붉은 배경과 밝은 고양이 문양을 모바일·PC 공통 아이콘으로 적용했습니다."
   ],
   "fixes": [],
-  "releaseNotes": "1.2.61\n검붉은 시즌3 앱 아이콘에 기존 냐크로의 은빛 검과 보라색 아치 문양을 적용했습니다.\n\n1.2.60\n검붉은 그라데이션 배경에 아이보리 문양과 ‘SEASON 3’ 글자를 넣은 앱 아이콘을 적용했습니다."
+  "releaseNotes": "1.2.62\n모바일·PC 공통 검붉은 고양이 아이콘 적용"
 }
