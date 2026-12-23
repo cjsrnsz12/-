@@ -1,0 +1,14 @@
+name: Publish common cat icon
+on:
+  push:
+    branches: ['publish/common-cat-icon-1.2.62']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish signed icon update
+        run: python3 release-parts/publish.py
