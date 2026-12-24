@@ -30,6 +30,7 @@ public final class ChristmasDecor {
     public static void paint(MainActivity a) {
         if(a.body==null)return;
         View old=a.body.findViewWithTag(TAG);if(old!=null)a.body.removeView(old);
+        View decorations=a.body.findViewWithTag("nyacro.christmas.ornaments");if(decorations!=null)a.body.removeView(decorations);
         if(!ChristmasClock.active())return;
         TextView banner=new TextView(a);banner.setTag(TAG);banner.setText("❄  MERRY CHRISTMAS  ❄\n냐크로와 따뜻한 크리스마스!");
         banner.setTextSize(16);banner.setTextColor(0xfffff4df);banner.setGravity(17);
@@ -37,6 +38,8 @@ public final class ChristmasDecor {
         GradientDrawable background=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xff7c2639,0xff174c38});
         background.setCornerRadius(pad);background.setStroke(Math.max(1,pad/12),0xffe6c77b);banner.setBackground(background);
         LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.bottomMargin=pad;
-        a.body.addView(banner,0,params);banner.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        a.body.addView(banner,0,params);
+        a.body.addView(new ChristmasOrnaments(a),1,new LinearLayout.LayoutParams(-1,Math.round(84*a.getResources().getDisplayMetrics().density)));
+        banner.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
 }
