@@ -1,21 +1,19 @@
 {
-  "versionCode": 84,
-  "versionName": "1.2.63",
-  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/e703088c105d1a1bad9ce76d12bd724d69412267/AbyssHelper-latest.apk",
+  "versionCode": 85,
+  "versionName": "1.2.64",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/31ffc98757a77dd2245f29b5e5ecd119294f2ae1/AbyssHelper-latest.apk",
   "releaseType": "improvement",
   "updateType": "improvement",
-  "headline": "공개 오류 보관함과 닉네임",
+  "headline": "12월 25일 크리스마스 테마",
   "features": [],
   "highlights": [
-    "누구나 확인하는 오류 보관함",
-    "첫 오류 전송 시 닉네임 입력·저장",
-    "전송마다 공개 여부 확인"
+    "한국 시간 12월 25일 하루 크리스마스 색상과 인사말",
+    "밝은·어두운 테마 지원, 26일 자동 복원"
   ],
   "improvements": [
-    "누구나 공개된 오류 기록을 볼 수 있습니다.",
-    "오류를 보낼 때 처음 한 번 닉네임을 입력하면 기기에 저장합니다.",
-    "매번 공개할 내용을 확인하고 동의해야 전송합니다."
+    "2026년 12월 25일 하루 붉은색·초록색 크리스마스 테마와 눈송이 인사말을 표시합니다.",
+    "앱 실행 중 날짜가 바뀌면 자동으로 전환하고 26일에는 원래 선택한 디자인으로 돌아옵니다."
   ],
   "fixes": [],
-  "releaseNotes": "1.2.63\n공개 오류 보관함\n첫 오류 전송 닉네임 저장\n전송마다 공개 여부 확인"
+  "releaseNotes": "1.2.64\n12월 25일 크리스마스 테마\n26일 원래 테마 자동 복원"
 }
