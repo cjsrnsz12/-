@@ -14,13 +14,13 @@ public final class ChristmasClock {
     public static int colorAt(int original,String role,boolean light,long now) {
         if(!active(now))return original;
         switch(role) {
-            case "background":return light?0xfffff5e5:0xff24161e;
-            case "surface":return light?0xfffffaf0:0xff34222b;
+            case "background":return light?0xfffff5e5:0xff28151e;
+            case "surface":return light?0xfffffaf0:0xff173b2e;
             case "accent":return 0xff26774f;
             case "onAccent":return 0xfffffaf0;
             case "text":return light?0xff491c27:0xfffff4df;
-            case "muted":return light?0xff765851:0xffd9c7b7;
-            case "border":return light?0xffd7ad91:0xff875847;
+            case "muted":return light?0xff765851:0xffcbbf9f;
+            case "border":return light?0xffd7ad91:0xffba9c62;
             case "link":return light?0xffa32c40:0xfff5d68e;
             default:return original;
         }
