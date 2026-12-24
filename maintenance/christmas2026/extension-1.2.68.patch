@@ -1,0 +1,100 @@
+--- a/ChristmasClock.smali
++++ b/ChristmasClock.smali
+@@ -29,7 +29,7 @@
+ .end method
+ 
+ .method public static active(J)Z
+-    .locals 2
++    .locals 3
+ 
+     .line 7
+     const-string v0, "Asia/Seoul"
+@@ -38,7 +38,9 @@
+ 
+     move-result-object v0
+ 
+-    invoke-static {v0}, Ljava/util/Calendar;->getInstance(Ljava/util/TimeZone;)Ljava/util/Calendar;
++    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
++
++    invoke-static {v0, v1}, Ljava/util/Calendar;->getInstance(Ljava/util/TimeZone;Ljava/util/Locale;)Ljava/util/Calendar;
+ 
+     move-result-object v0
+ 
+@@ -69,11 +71,19 @@
+ 
+     invoke-virtual {v0, p1}, Ljava/util/Calendar;->get(I)I
+ 
+-    move-result p1
+-
+-    const/16 v0, 0x19
+-
+-    if-ne p1, v0, :cond_0
++    move-result v1
++
++    const/16 v2, 0x19
++
++    if-lt v1, v2, :cond_0
++
++    invoke-virtual {v0, p1}, Ljava/util/Calendar;->get(I)I
++
++    move-result p1
++
++    const/16 v0, 0x1f
++
++    if-gt p1, v0, :cond_0
+ 
+     goto :goto_0
+ 
+--- a/MainActivity.smali
++++ b/MainActivity.smali
+@@ -5511,7 +5511,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.67"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.68"
+ 
+     const/16 v3, 0xb
+ 
+--- a/ReleaseInfo.smali
++++ b/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x58
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.67"
++.field public static final CODE:I = 0x59
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.68"
+ 
+ 
+ # instance fields
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\uc571 \uc804\uccb4 \ud06c\ub9ac\uc2a4\ub9c8\uc2a4 \ud14c\ub9c8 \u00b7 \uc0ac\uc6a9\uc790 \ucca8\ubd80 BGM \u00b7 \ub2e4\ub978 \uc571 \uc804\ud658 \uc2dc \uc7ac\uc0dd \uc720\uc9c0 \u00b7 26\uc77c \uc790\ub3d9 \ubcf5\uc6d0"
++    const-string v0, "크리스마스 테마·BGM을 한국 시간 12월31일까지 연장 · 1월1일 자동 복원·정지"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x58
+-
+-    const-string v2, "1.2.67"
++    const/16 v1, 0x59
++
++    const-string v2, "1.2.68"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "\uc571 \uc804\uccb4 \ud06c\ub9ac\uc2a4\ub9c8\uc2a4 \ud14c\ub9c8"
++    const-string v4, "크리스마스 테마 기간 연장"
+ 
+     const-string v5, ""
+ 

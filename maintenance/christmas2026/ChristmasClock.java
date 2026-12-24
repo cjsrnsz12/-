@@ -4,8 +4,8 @@ import java.util.TimeZone;
 
 public final class ChristmasClock {
     public static boolean active(long millis) {
-        Calendar c=Calendar.getInstance(TimeZone.getTimeZone("Asia/Seoul"));c.setTimeInMillis(millis);
-        return c.get(Calendar.YEAR)==2026 && c.get(Calendar.MONTH)==Calendar.DECEMBER && c.get(Calendar.DAY_OF_MONTH)==25;
+        Calendar c=Calendar.getInstance(TimeZone.getTimeZone("Asia/Seoul"),java.util.Locale.ROOT);c.setTimeInMillis(millis);
+        return c.get(Calendar.YEAR)==2026 && c.get(Calendar.MONTH)==Calendar.DECEMBER && c.get(Calendar.DAY_OF_MONTH)>=25 && c.get(Calendar.DAY_OF_MONTH)<=31;
     }
     public static boolean active() { return active(System.currentTimeMillis()); }
     public static int color(int original,String role,boolean light) {
