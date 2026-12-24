@@ -1,19 +1,20 @@
 {
-  "versionCode": 86,
-  "versionName": "1.2.65",
-  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/75b6d9cd111cc3c444daccd9480145f22bc4de47/AbyssHelper-latest.apk",
+  "versionCode": 87,
+  "versionName": "1.2.66",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/0927f707a80745279fc5febbd91b1cef8b43c744/AbyssHelper-latest.apk",
   "releaseType": "improvement",
   "updateType": "improvement",
-  "headline": "크리스마스 리본과 장식",
+  "headline": "잔잔한 크리스마스 BGM",
   "features": [],
   "highlights": [
-    "리본과 매듭·전구 가랜드·트리·오너먼트·선물 상자 추가",
-    "한국 시간 12월 25일 한정, 26일 자동 복원"
+    "12월 25일 앱 화면에서 잔잔한 BGM 재생",
+    "음악 켜기·끄기 저장, 앱 이탈·26일 자동 정지"
   ],
   "improvements": [
-    "크리스마스 리본·매듭·전구 가랜드·트리·오너먼트·선물 상자를 추가했습니다.",
-    "장식 전용 영역에 배치하고 26일에는 기존 테마로 함께 복원합니다."
+    "잔잔한 크리스마스 연주곡 BGM과 음악 켜기·끄기 버튼을 추가했습니다.",
+    "한국 시간 2026년 12월 25일 앱 화면에서만 재생하며 앱 이탈·26일에는 멈춥니다.",
+    "다른 음악과 통화를 방해하지 않도록 오디오 포커스를 확인합니다."
   ],
   "fixes": [],
-  "releaseNotes": "1.2.65\n크리스마스 리본·전구·트리·선물 장식 추가\n12월 25일 한정, 26일 자동 복원"
+  "releaseNotes": "1.2.66\n잔잔한 크리스마스 BGM\n음악 켜기·끄기 저장\n앱 이탈·26일 자동 정지"
 }

@@ -1,3 +1,9 @@
+# 현재 릴리스: 1.2.66 잔잔한 크리스마스 BGM
+
+versionCode87 / versionName1.2.66. Sound 플러그인으로 생성한 새 연주곡을 기존 음원의 음량·페이드 조정만 거쳐 assets/christmas_bgm.mp3에 포함했습니다. 외부 보호 음원을 가져오거나 코드로 작곡하지 않았습니다. 음원은60초, 조용한 레벨(-16.8dBFS peak, 약-32.7dBFS mean), 양 끝 페이드입니다. 새 파일은 ZIP_STORED로 넣어 AssetManager.openFd가 읽도록 했습니다.
+
+ChristmasMusic는 한국 시간2026년12월25일, Activity가 resumed·hasWindowFocus일 때만 재생합니다. 음악 켜기·끄기는 독립 로컬 환경설정에 저장하며 앱 이탈·종료·날짜 만료 시 MediaPlayer/오디오 포커스를 해제합니다. 다른 음악·통화 중에는 시작하지 않고 포커스 상실 시 멈춥니다. ChristmasDecor에 attach/detach/paint를 연결했습니다. 게임·날짜 조건·장식·오류 보고 코드는 동일하며 음악6개 클래스를 추가했습니다. 기존 서명·16KB 정렬·패키지·ZIP/음원 해시·DEX 재분해 검사를 통과했습니다. 실제 Android 기기 재생·청음은 미검증입니다.
+
 # 현재 릴리스: 1.2.65 크리스마스 리본과 장식
 
 versionCode86 / versionName1.2.65. 기존 2026년 12월 25일 하루 테마에 리본 매듭·전구 가랜드·트리·오너먼트·선물 상자를 추가했습니다. ChristmasOrnaments는 입력·네트워크·타이머가 없는 장식 전용 View이며 배너 아래 별도84dp 영역에 배치합니다. 종료일에는 배너와 함께 사라집니다. 한국 시간 조건과 사용자 테마 자동 복원은 동일합니다.
