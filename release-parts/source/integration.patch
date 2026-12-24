@@ -1,0 +1,62 @@
+--- a/MainActivity.smali
++++ b/MainActivity.smali
+@@ -2545,6 +2545,8 @@
+     invoke-virtual {p0, v0, p1}, Lkr/abyss/helper/MainActivity;->gap(Landroid/widget/LinearLayout;I)V
+ 
+     :cond_0
++    invoke-static {p0, v0}, Lkr/abyss/helper/ChristmasCard;->decorate(Lkr/abyss/helper/MainActivity;Landroid/widget/LinearLayout;)V
++
+     return-object v0
+ .end method
+ 
+@@ -5509,7 +5511,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.66"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.67"
+ 
+     const/16 v3, 0xb
+ 
+--- a/ReleaseInfo.smali
++++ b/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x57
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.66"
++.field public static final CODE:I = 0x58
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.67"
+ 
+ 
+ # instance fields
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\uc794\uc794\ud55c \ud06c\ub9ac\uc2a4\ub9c8\uc2a4 BGM \u00b7 \uc74c\uc545 \ucf1c\uae30\u00b7\ub044\uae30 \uc800\uc7a5 \u00b7 26\uc77c \uc790\ub3d9 \uc815\uc9c0"
++    const-string v0, "앱 전체 크리스마스 테마 · 사용자 첨부 BGM · 다른 앱 전환 시 재생 유지 · 26일 자동 복원"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x57
+-
+-    const-string v2, "1.2.66"
++    const/16 v1, 0x58
++
++    const-string v2, "1.2.67"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "\uc794\uc794\ud55c \ud06c\ub9ac\uc2a4\ub9c8\uc2a4 BGM"
++    const-string v4, "앱 전체 크리스마스 테마"
+ 
+     const-string v5, ""
+ 
