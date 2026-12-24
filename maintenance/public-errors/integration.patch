@@ -1,0 +1,113 @@
+--- a/MainActivity.smali
++++ b/MainActivity.smali
+@@ -2094,17 +2094,8 @@
+ .end method
+ 
+ .method private synthetic lambda$settings$52()V
+-    .locals 2
+-
+-    .line 214
+-    const-string v0, "\uae30\uae30\uc5d0 \uc800\uc7a5\ub41c \uc624\ub958"
+-
+-    invoke-static {p0}, Lkr/abyss/helper/LocalDiagnosticsPanel;->create(Lkr/abyss/helper/MainActivity;)Landroid/widget/LinearLayout;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {p0, v0, v1}, Lkr/abyss/helper/MainActivity;->openInline(Ljava/lang/String;Landroid/view/View;)V
+-
++    .locals 0
++    invoke-static {p0}, Lkr/abyss/helper/PublicErrors;->open(Landroid/app/Activity;)V
+     return-void
+ .end method
+ 
+@@ -4283,6 +4274,8 @@
+     :cond_0
+     invoke-super {p0}, Landroid/app/Activity;->onPause()V
+ 
++    invoke-static {p0}, Lkr/abyss/helper/PublicErrors;->detach(Landroid/app/Activity;)V
++
+     return-void
+ .end method
+ 
+@@ -4339,6 +4332,8 @@
+ 
+     .line 34
+     invoke-super {p0}, Landroid/app/Activity;->onResume()V
++
++    invoke-static {p0}, Lkr/abyss/helper/PublicErrors;->attach(Landroid/app/Activity;)V
+ 
+     const/4 v0, 0x1
+ 
+@@ -5508,7 +5503,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.62"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.63"
+ 
+     const/16 v3, 0xb
+ 
+@@ -6369,7 +6364,7 @@
+ 
+     invoke-direct {v1, p0}, Lkr/abyss/helper/MainActivity$$ExternalSyntheticLambda36;-><init>(Lkr/abyss/helper/MainActivity;)V
+ 
+-    const-string v2, "\uc800\uc7a5\ub41c \uc624\ub958 \ubcf4\uae30"
++    const-string v2, "오류 보관함"
+ 
+     invoke-virtual {p0, v0, v2, v3, v1}, Lkr/abyss/helper/MainActivity;->addAction(Landroid/widget/LinearLayout;Ljava/lang/String;ZLjava/lang/Runnable;)V
+ 
+--- a/MobileDiagnostics.smali
++++ b/MobileDiagnostics.smali
+@@ -708,6 +708,10 @@
+ 
+     .line 137
+     :try_start_0
++    iget-object v0, p0, Lkr/abyss/helper/MobileDiagnostics;->context:Landroid/content/Context;
++
++    invoke-static {v0, p1}, Lkr/abyss/helper/PublicErrors;->queue(Landroid/content/Context;Lorg/json/JSONObject;)V
++
+     invoke-virtual {p0}, Lkr/abyss/helper/MobileDiagnostics;->localRecords()Lorg/json/JSONArray;
+ 
+     move-result-object v0
+--- a/ReleaseInfo.smali
++++ b/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x53
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.62"
++.field public static final CODE:I = 0x54
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.63"
+ 
+ 
+ # instance fields
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\ubaa8\ubc14\uc77c\u00b7PC \uacf5\ud1b5 \uac80\ubd89\uc740 \uace0\uc591\uc774 \uc544\uc774\ucf58 \uc801\uc6a9"
++    const-string v0, "누구나 보는 오류 보관함 · 첫 전송 닉네임 저장 · 전송마다 공개 확인"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x53
+-
+-    const-string v2, "1.2.62"
++    const/16 v1, 0x54
++
++    const-string v2, "1.2.63"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "\ubaa8\ubc14\uc77c\u00b7PC \uacf5\ud1b5 \uace0\uc591\uc774 \uc544\uc774\ucf58"
++    const-string v4, "공개 오류 보관함과 닉네임"
+ 
+     const-string v5, ""
+ 
