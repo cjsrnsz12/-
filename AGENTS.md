@@ -1,3 +1,7 @@
+# 현재 릴리스: 1.2.68 크리스마스 테마 기간 연장
+
+versionCode89 / versionName1.2.68. 한국 시간2026년12월25일부터31일까지(포함) 크리스마스 테마와 BGM을 유지합니다. 2027년1월1일0시 자동 복원·정지합니다. Calendar는 Asia/Seoul 및 Locale.ROOT를 사용합니다. 날짜 경계·밝은/어두운 색상 복원, APK 서명·16KB 정렬·패키지·ZIP 검사를 통과했습니다. ChristmasClock 날짜 조건과 MainActivity/ReleaseInfo 버전만 바꾸고 나머지 smali와 첨부 MP3는 그대로입니다. 실제 Android 기기 표시는 미검증입니다.
+
 # 현재 릴리스: 1.2.67 앱 전체 크리스마스 테마와 첨부 BGM
 
 versionCode88 / versionName1.2.67. 배경·설정 카드·버튼·탭의 크리스마스 색상을 강화하고 ChristmasCard의 금색 테두리와 카드 리본을 추가했습니다. 한국 시간2026년12월25일 한정이며 사용자 테마 설정을 쓰지 않고26일 자동 복원합니다.

@@ -1,21 +1,19 @@
 {
-  "versionCode": 88,
-  "versionName": "1.2.67",
-  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/e04f5eb0c903c1aafa876ebd935f25b47aee1a09/AbyssHelper-latest.apk",
+  "versionCode": 89,
+  "versionName": "1.2.68",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/42d3d94097d0b8e8499b7b181cd06ba97733fba6/AbyssHelper-latest.apk",
   "releaseType": "improvement",
   "updateType": "improvement",
-  "headline": "앱 전체 크리스마스 테마와 BGM",
+  "headline": "크리스마스 테마 12월31일까지 연장",
   "features": [],
   "highlights": [
-    "배경·카드·버튼·설정 전체 크리스마스 색상과 리본 장식",
-    "사용자 첨부 음원 BGM, 다른 앱 전환 시 재생 유지"
+    "크리스마스 테마·BGM을12월31일까지 유지",
+    "1월1일 원래 테마로 자동 복원·음악 정지"
   ],
   "improvements": [
-    "앱 전체에 크리스마스 색상과 카드 리본·금색 테두리를 적용했습니다.",
-    "사용자가 첨부한 All I Want for Christmas Is You 음원으로 BGM을 교체했습니다.",
-    "다른 앱으로 전환해도 재생되며 알림과 앱에서 음악을 끌 수 있습니다.",
-    "한국 시간 2026년 12월 26일에는 테마가 복원되고 음악도 멈춥니다."
+    "한국 시간2026년12월31일23시59분59초까지 크리스마스 테마와 BGM을 유지합니다.",
+    "2027년1월1일0시부터 원래 테마로 복원되고 음악도 정지합니다."
   ],
   "fixes": [],
-  "releaseNotes": "1.2.67\n앱 전체 크리스마스 테마·카드 리본\n첨부 음원 BGM·다른 앱 전환 시 재생 유지\n26일 자동 복원·정지"
+  "releaseNotes": "1.2.68\n크리스마스 테마·BGM 기간 연장\n1월1일 자동 복원·정지"
 }
