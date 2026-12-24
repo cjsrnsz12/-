@@ -1,0 +1,215 @@
+--- a/MainActivity.smali
++++ b/MainActivity.smali
+@@ -5509,7 +5509,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.64"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.65"
+ 
+     const/16 v3, 0xb
+ 
+--- a/ReleaseInfo.smali
++++ b/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x55
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.64"
++.field public static final CODE:I = 0x56
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.65"
+ 
+ 
+ # instance fields
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\ud55c\uad6d \uc2dc\uac04 2026\ub144 12\uc6d4 25\uc77c \ud558\ub8e8 \ud06c\ub9ac\uc2a4\ub9c8\uc2a4 \ud14c\ub9c8 \u00b7 26\uc77c \uc790\ub3d9 \ubcf5\uc6d0"
++    const-string v0, "리본·전구 가랜드·트리·선물 상자 장식 추가 · 12월 25일 한정"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x55
+-
+-    const-string v2, "1.2.64"
++    const/16 v1, 0x56
++
++    const-string v2, "1.2.65"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "12\uc6d4 25\uc77c \ud06c\ub9ac\uc2a4\ub9c8\uc2a4 \ud14c\ub9c8"
++    const-string v4, "크리스마스 리본과 장식"
+ 
+     const-string v5, ""
+ 
+--- a/ChristmasDecor.smali
++++ b/ChristmasDecor.smali
+@@ -165,7 +165,7 @@
+ .end method
+ 
+ .method public static paint(Lkr/abyss/helper/MainActivity;)V
+-    .locals 6
++    .locals 7
+ 
+     .line 31
+     iget-object v0, p0, Lkr/abyss/helper/MainActivity;->body:Landroid/widget/LinearLayout;
+@@ -192,16 +192,32 @@
+ 
+     .line 33
+     :cond_1
+-    invoke-static {}, Lkr/abyss/helper/ChristmasClock;->active()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_2
+-
+-    return-void
++    iget-object v0, p0, Lkr/abyss/helper/MainActivity;->body:Landroid/widget/LinearLayout;
++
++    const-string v2, "nyacro.christmas.ornaments"
++
++    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_2
++
++    iget-object v2, p0, Lkr/abyss/helper/MainActivity;->body:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
+ 
+     .line 34
+     :cond_2
++    invoke-static {}, Lkr/abyss/helper/ChristmasClock;->active()Z
++
++    move-result v0
++
++    if-nez v0, :cond_3
++
++    return-void
++
++    .line 35
++    :cond_3
+     new-instance v0, Landroid/widget/TextView;
+ 
+     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+@@ -212,7 +228,7 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+-    .line 35
++    .line 36
+     const/high16 v1, 0x41800000    # 16.0f
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
+@@ -225,7 +241,7 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+ 
+-    .line 36
++    .line 37
+     invoke-virtual {p0}, Lkr/abyss/helper/MainActivity;->getResources()Landroid/content/res/Resources;
+ 
+     move-result-object v1
+@@ -246,7 +262,7 @@
+ 
+     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
+ 
+-    .line 37
++    .line 38
+     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
+ 
+     sget-object v3, Landroid/graphics/drawable/GradientDrawable$Orientation;->TL_BR:Landroid/graphics/drawable/GradientDrawable$Orientation;
+@@ -261,7 +277,7 @@
+ 
+     invoke-direct {v2, v3, v4}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
+ 
+-    .line 38
++    .line 39
+     int-to-float v3, v1
+ 
+     invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+@@ -280,26 +296,58 @@
+ 
+     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+ 
+-    .line 39
++    .line 40
+     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+ 
+-    const/4 v3, -0x1
+-
+-    const/4 v5, -0x2
+-
+-    invoke-direct {v2, v3, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++    const/4 v3, -0x2
++
++    const/4 v5, -0x1
++
++    invoke-direct {v2, v5, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+ 
+     iput v1, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+ 
+-    .line 40
+-    iget-object p0, p0, Lkr/abyss/helper/MainActivity;->body:Landroid/widget/LinearLayout;
+-
+-    const/4 v1, 0x0
+-
+-    invoke-virtual {p0, v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+-
++    .line 41
++    iget-object v1, p0, Lkr/abyss/helper/MainActivity;->body:Landroid/widget/LinearLayout;
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v1, v0, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
++
++    .line 42
++    iget-object v1, p0, Lkr/abyss/helper/MainActivity;->body:Landroid/widget/LinearLayout;
++
++    new-instance v2, Lkr/abyss/helper/ChristmasOrnaments;
++
++    invoke-direct {v2, p0}, Lkr/abyss/helper/ChristmasOrnaments;-><init>(Landroid/content/Context;)V
++
++    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
++
++    invoke-virtual {p0}, Lkr/abyss/helper/MainActivity;->getResources()Landroid/content/res/Resources;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++
++    move-result-object p0
++
++    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
++
++    const/high16 v6, 0x42a80000    # 84.0f
++
++    mul-float/2addr p0, v6
++
++    invoke-static {p0}, Ljava/lang/Math;->round(F)I
++
++    move-result p0
++
++    invoke-direct {v3, v5, p0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v1, v2, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
++
++    .line 43
+     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setImportantForAccessibility(I)V
+ 
+-    .line 41
+-    return-void
+-.end method
++    .line 44
++    return-void
++.end method
