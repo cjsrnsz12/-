@@ -23,9 +23,11 @@ public final class ChristmasDecor {
     public static void attach(MainActivity a) {
         MAIN.removeCallbacks(TICK);owner=new WeakReference<>(a);last=ChristmasClock.active();
         MAIN.postDelayed(TICK,1000);
+        ChristmasMusic.attach(a);
     }
     public static void detach(MainActivity a) {
         if(owner.get()==a) { MAIN.removeCallbacks(TICK);owner.clear(); }
+        ChristmasMusic.detach(a);
     }
     public static void paint(MainActivity a) {
         if(a.body==null)return;
@@ -40,6 +42,7 @@ public final class ChristmasDecor {
         LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.bottomMargin=pad;
         a.body.addView(banner,0,params);
         a.body.addView(new ChristmasOrnaments(a),1,new LinearLayout.LayoutParams(-1,Math.round(84*a.getResources().getDisplayMetrics().density)));
+        ChristmasMusic.paint(a);
         banner.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
 }
