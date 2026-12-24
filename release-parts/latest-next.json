@@ -1,0 +1,19 @@
+{
+  "versionCode": 89,
+  "versionName": "1.2.68",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/e04f5eb0c903c1aafa876ebd935f25b47aee1a09/AbyssHelper-latest.apk",
+  "releaseType": "improvement",
+  "updateType": "improvement",
+  "headline": "크리스마스 테마 12월31일까지 연장",
+  "features": [],
+  "highlights": [
+    "크리스마스 테마·BGM을12월31일까지 유지",
+    "1월1일 원래 테마로 자동 복원·음악 정지"
+  ],
+  "improvements": [
+    "한국 시간2026년12월31일23시59분59초까지 크리스마스 테마와 BGM을 유지합니다.",
+    "2027년1월1일0시부터 원래 테마로 복원되고 음악도 정지합니다."
+  ],
+  "fixes": [],
+  "releaseNotes": "1.2.68\n크리스마스 테마·BGM 기간 연장\n1월1일 자동 복원·정지"
+}
