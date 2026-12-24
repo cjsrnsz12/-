@@ -1,17 +1,21 @@
 {
-  "versionCode": 83,
-  "versionName": "1.2.62",
-  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/f0c7b4ddc1e85fe8c1a31fa4d1c78bba82cd9cda/AbyssHelper-latest.apk",
+  "versionCode": 84,
+  "versionName": "1.2.63",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/e703088c105d1a1bad9ce76d12bd724d69412267/AbyssHelper-latest.apk",
   "releaseType": "improvement",
   "updateType": "improvement",
-  "headline": "모바일·PC 공통 고양이 아이콘",
+  "headline": "공개 오류 보관함과 닉네임",
   "features": [],
   "highlights": [
-    "검붉은 배경과 밝은 고양이 문양을 모바일·PC 공통 아이콘으로 적용했습니다."
+    "누구나 확인하는 오류 보관함",
+    "첫 오류 전송 시 닉네임 입력·저장",
+    "전송마다 공개 여부 확인"
   ],
   "improvements": [
-    "검붉은 배경과 밝은 고양이 문양을 모바일·PC 공통 아이콘으로 적용했습니다."
+    "누구나 공개된 오류 기록을 볼 수 있습니다.",
+    "오류를 보낼 때 처음 한 번 닉네임을 입력하면 기기에 저장합니다.",
+    "매번 공개할 내용을 확인하고 동의해야 전송합니다."
   ],
   "fixes": [],
-  "releaseNotes": "1.2.62\n모바일·PC 공통 검붉은 고양이 아이콘 적용"
+  "releaseNotes": "1.2.63\n공개 오류 보관함\n첫 오류 전송 닉네임 저장\n전송마다 공개 여부 확인"
 }
