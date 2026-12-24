@@ -1,0 +1,179 @@
+--- a/MainActivity.smali
++++ b/MainActivity.smali
+@@ -4276,6 +4276,8 @@
+     :cond_0
+     invoke-super {p0}, Landroid/app/Activity;->onPause()V
+ 
++    invoke-static {p0}, Lkr/abyss/helper/ChristmasDecor;->detach(Lkr/abyss/helper/MainActivity;)V
++
+     invoke-static {p0}, Lkr/abyss/helper/PublicErrors;->detach(Landroid/app/Activity;)V
+ 
+     return-void
+@@ -4334,6 +4336,8 @@
+ 
+     .line 34
+     invoke-super {p0}, Landroid/app/Activity;->onResume()V
++
++    invoke-static {p0}, Lkr/abyss/helper/ChristmasDecor;->attach(Lkr/abyss/helper/MainActivity;)V
+ 
+     invoke-static {p0}, Lkr/abyss/helper/PublicErrors;->attach(Landroid/app/Activity;)V
+ 
+@@ -5505,7 +5509,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.63"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.64"
+ 
+     const/16 v3, 0xb
+ 
+@@ -5706,6 +5710,8 @@
+     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
+ 
+     .line 101
++    invoke-static {p0}, Lkr/abyss/helper/ChristmasDecor;->paint(Lkr/abyss/helper/MainActivity;)V
++
+     return-void
+ .end method
+ 
+--- a/UiConfig.smali
++++ b/UiConfig.smali
+@@ -89,7 +89,7 @@
+ .end method
+ 
+ .method public constructor <init>(ZLjava/lang/String;IIILjava/lang/String;)V
+-    .locals 0
++    .locals 2
+ 
+     .line 12
+     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+@@ -120,6 +120,10 @@
+ 
+     move-result p2
+ 
++    const-string v0, "accent"
++    iget-boolean v1, p0, Lkr/abyss/helper/UiConfig;->light:Z
++    invoke-static {p2, v0, v1}, Lkr/abyss/helper/ChristmasClock;->color(ILjava/lang/String;Z)I
++    move-result p2
+     iput p2, p0, Lkr/abyss/helper/UiConfig;->accent:I
+ 
+     iget p2, p0, Lkr/abyss/helper/UiConfig;->accent:I
+@@ -128,6 +132,10 @@
+ 
+     move-result p2
+ 
++    const-string v0, "onAccent"
++    iget-boolean v1, p0, Lkr/abyss/helper/UiConfig;->light:Z
++    invoke-static {p2, v0, v1}, Lkr/abyss/helper/ChristmasClock;->color(ILjava/lang/String;Z)I
++    move-result p2
+     iput p2, p0, Lkr/abyss/helper/UiConfig;->onAccent:I
+ 
+     .line 15
+@@ -141,6 +149,10 @@
+     const p2, -0xdef4f0
+ 
+     :goto_0
++    const-string v0, "background"
++    iget-boolean v1, p0, Lkr/abyss/helper/UiConfig;->light:Z
++    invoke-static {p2, v0, v1}, Lkr/abyss/helper/ChristmasClock;->color(ILjava/lang/String;Z)I
++    move-result p2
+     iput p2, p0, Lkr/abyss/helper/UiConfig;->background:I
+ 
+     if-eqz p1, :cond_1
+@@ -153,6 +165,10 @@
+     const p2, -0xcdede8
+ 
+     :goto_1
++    const-string v0, "surface"
++    iget-boolean v1, p0, Lkr/abyss/helper/UiConfig;->light:Z
++    invoke-static {p2, v0, v1}, Lkr/abyss/helper/ChristmasClock;->color(ILjava/lang/String;Z)I
++    move-result p2
+     iput p2, p0, Lkr/abyss/helper/UiConfig;->surface:I
+ 
+     .line 16
+@@ -166,6 +182,10 @@
+     const p2, -0xa0901
+ 
+     :goto_2
++    const-string v0, "text"
++    iget-boolean v1, p0, Lkr/abyss/helper/UiConfig;->light:Z
++    invoke-static {p2, v0, v1}, Lkr/abyss/helper/ChristmasClock;->color(ILjava/lang/String;Z)I
++    move-result p2
+     iput p2, p0, Lkr/abyss/helper/UiConfig;->text:I
+ 
+     if-eqz p1, :cond_3
+@@ -178,6 +198,10 @@
+     const p2, -0x4a422e
+ 
+     :goto_3
++    const-string v0, "muted"
++    iget-boolean v1, p0, Lkr/abyss/helper/UiConfig;->light:Z
++    invoke-static {p2, v0, v1}, Lkr/abyss/helper/ChristmasClock;->color(ILjava/lang/String;Z)I
++    move-result p2
+     iput p2, p0, Lkr/abyss/helper/UiConfig;->muted:I
+ 
+     if-eqz p1, :cond_4
+@@ -190,6 +214,10 @@
+     const p1, -0x9dcfc6
+ 
+     :goto_4
++    const-string v0, "border"
++    iget-boolean v1, p0, Lkr/abyss/helper/UiConfig;->light:Z
++    invoke-static {p1, v0, v1}, Lkr/abyss/helper/ChristmasClock;->color(ILjava/lang/String;Z)I
++    move-result p1
+     iput p1, p0, Lkr/abyss/helper/UiConfig;->border:I
+ 
+     .line 17
+@@ -203,6 +231,10 @@
+ 
+     move-result p1
+ 
++    const-string v0, "link"
++    iget-boolean v1, p0, Lkr/abyss/helper/UiConfig;->light:Z
++    invoke-static {p1, v0, v1}, Lkr/abyss/helper/ChristmasClock;->color(ILjava/lang/String;Z)I
++    move-result p1
+     iput p1, p0, Lkr/abyss/helper/UiConfig;->link:I
+ 
+     const/4 p1, 0x3
+--- a/ReleaseInfo.smali
++++ b/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x54
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.63"
++.field public static final CODE:I = 0x55
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.64"
+ 
+ 
+ # instance fields
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\ub204\uad6c\ub098 \ubcf4\ub294 \uc624\ub958 \ubcf4\uad00\ud568 \u00b7 \uccab \uc804\uc1a1 \ub2c9\ub124\uc784 \uc800\uc7a5 \u00b7 \uc804\uc1a1\ub9c8\ub2e4 \uacf5\uac1c \ud655\uc778"
++    const-string v0, "한국 시간 2026년 12월 25일 하루 크리스마스 테마 · 26일 자동 복원"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x54
+-
+-    const-string v2, "1.2.63"
++    const/16 v1, 0x55
++
++    const-string v2, "1.2.64"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "\uacf5\uac1c \uc624\ub958 \ubcf4\uad00\ud568\uacfc \ub2c9\ub124\uc784"
++    const-string v4, "12월 25일 크리스마스 테마"
+ 
+     const-string v5, ""
+ 
