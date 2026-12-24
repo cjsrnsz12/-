@@ -1,3 +1,9 @@
+# 현재 릴리스: 1.2.65 크리스마스 리본과 장식
+
+versionCode86 / versionName1.2.65. 기존 2026년 12월 25일 하루 테마에 리본 매듭·전구 가랜드·트리·오너먼트·선물 상자를 추가했습니다. ChristmasOrnaments는 입력·네트워크·타이머가 없는 장식 전용 View이며 배너 아래 별도84dp 영역에 배치합니다. 종료일에는 배너와 함께 사라집니다. 한국 시간 조건과 사용자 테마 자동 복원은 동일합니다.
+
+직전222개 클래스 중219개는 동일하며 MainActivity/ReleaseInfo 버전과 ChristmasDecor 합성3개만 수정하고 ChristmasOrnaments1개 클래스를 추가했습니다. 시간 조건·UiConfig·게임 동작·오류 보고는 동일합니다. 기존 인증서·16KB 정렬·ZIP·패키지·DEX 재분해 비교 검사를 통과했습니다. maintenance/christmas2026에 최신 장식 소스와 직전 버전 연결 patch를 보관합니다. 실제 Android 기기 표시는 미검증입니다.
+
 # 현재 릴리스: 1.2.64 12월 25일 크리스마스 테마
 
 versionCode85 / versionName1.2.64. 한국 시간 2026년 12월 25일 하루만 ChristmasClock 색상과 ChristmasDecor 눈송이 인사말을 적용합니다. UiConfig 생성 시 밝은/어두운 색상을 임시로 반환하며 사용자 설정을 저장하거나 덮어쓰지 않습니다. Activity가 화면에 보이는 동안만1초 날짜 확인을 실행하고 날짜가 바뀌면 현재 스크롤을 보존해 화면을 다시 그립니다. onPause에서 타이머를 제거하고 onResume에서 재개합니다. 26일 원래 디자인으로 돌아오며 다른 연도에는 작동하지 않습니다.
