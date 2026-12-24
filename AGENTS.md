@@ -1,3 +1,11 @@
+# 현재 릴리스: 1.2.67 앱 전체 크리스마스 테마와 첨부 BGM
+
+versionCode88 / versionName1.2.67. 배경·설정 카드·버튼·탭의 크리스마스 색상을 강화하고 ChristmasCard의 금색 테두리와 카드 리본을 추가했습니다. 한국 시간2026년12월25일 한정이며 사용자 테마 설정을 쓰지 않고26일 자동 복원합니다.
+
+사용자가 직접 첨부한 MP3만 사용해 All I Want for Christmas Is You BGM으로 교체했습니다. 외부에서 곡을 가져오거나 재현하지 않았습니다. 기존 녹음의 음량(-10dB)·짧은 시작/끝 페이드만 조절했고 원본 업로드는 변경하지 않았습니다. 다른 창/앱 전환과 홈 이동으로는 멈추지 않으며, 알림/앱의 음악 끄기·앱 종료(뒤로/최근앱 제거)·26일에는 정지합니다. 별도 non-exported ChristmasPlaybackService를 mediaPlayback foregroundServiceType으로 등록하고 정상 권한 FOREGROUND_SERVICE_MEDIA_PLAYBACK/WAKE_LOCK만 추가했습니다. 창 포커스와 음향 포커스를 구분하며 통화/일시중단 요청은 존중합니다.
+
+patch_media_service.py는 기존 binary XML 노드와 리소스 ID를 보존하고 기존 string pool에 서비스/권한 문자열만 추가합니다. media service 형식2와 기존 specialUse 서비스가 유지되는 것을 aapt로 확인했습니다. 기존 서명·16KB 정렬·ZIP·패키지·MP3 STORED/해시·DEX helper 참조 검사를 통과했습니다. 게임·제스처·오류 보고 코드는 동일합니다. 실제 Android 기기 배경 재생/청음은 미검증입니다.
+
 # 현재 릴리스: 1.2.66 잔잔한 크리스마스 BGM
 
 versionCode87 / versionName1.2.66. Sound 플러그인으로 생성한 새 연주곡을 기존 음원의 음량·페이드 조정만 거쳐 assets/christmas_bgm.mp3에 포함했습니다. 외부 보호 음원을 가져오거나 코드로 작곡하지 않았습니다. 음원은60초, 조용한 레벨(-16.8dBFS peak, 약-32.7dBFS mean), 양 끝 페이드입니다. 새 파일은 ZIP_STORED로 넣어 AssetManager.openFd가 읽도록 했습니다.
