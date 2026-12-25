@@ -16,7 +16,7 @@ import java.text.Normalizer;
 import java.util.*;
 import java.util.concurrent.*;
 
-/** Public archive with explicit per-report consent. Never uploads a screenshot or settings. */
+/** Public archive with explicit per-report consent. Photo inclusion is separately confirmed; settings are never uploaded. */
 public final class PublicErrors {
     private static final String URL = "https://tswtbtzprkorggdftauz.supabase.co/functions/v1/nyacro-errors";
     private static final String KEY = "sb_publishable_qGUedoBNgD8uPYFFTzxycQ_Hrf67fVy";
@@ -55,6 +55,7 @@ public final class PublicErrors {
     public static synchronized void queue(Context context, JSONObject source) {
         try {
             Context c = context.getApplicationContext();
+            Evidence.attach(c, source);
             JSONArray old = records(c);
             String reason = scrub(source.optString("stop_reason", "실행 중 오류"), 240);
             long now = System.currentTimeMillis();
@@ -67,9 +68,10 @@ public final class PublicErrors {
             try { id = UUID.fromString(id).toString(); } catch (Exception e) { id = UUID.randomUUID().toString(); }
             r.put("id", id).put("platform", c.getResources().getConfiguration().smallestScreenWidthDp>=600 ? "tablet" : "mobile")
              .put("app_version", version(c)).put("stop_reason", reason)
-             .put("logs", scrub(source.optString("logs"), 8000)).put("content", scrub(source.optString("content"), 80))
+             .put("logs", scrub(source.optString("logs"), 32000)).put("content", scrub(source.optString("content"), 80))
              .put("occurred_at", Long.toString(source.optLong("occurred_at", now)))
              .put("status", "pending").put("queued_at", now);
+            if(source.optJSONObject("screenshot")!=null)r.put("screenshot",new JSONObject(source.getJSONObject("screenshot").toString()));
             JSONArray next = new JSONArray().put(r);
             for (int i=0; i<Math.min(19, old.length()); i++) next.put(old.get(i));
             if (!prefs(c).edit().putString("reports", next.toString()).commit()) return;
@@ -134,13 +136,20 @@ public final class PublicErrors {
         Context c = overlay ? new ContextThemeWrapper(fallback, android.R.style.Theme_Material_Dialog_Alert) : a;
         try {
             LinearLayout body = column(c);
-            body.addView(text(c, "닉네임과 오류 내용·로그가 누구나 볼 수 있는 오류 보관함에 공개됩니다. 전송하시겠습니까?\n화면 사진과 설정 파일은 보내지 않습니다."));
+            body.addView(text(c, "닉네임과 오류 당시 진행 로그가 공개 오류 보관함에 등록됩니다. 사진 포함을 선택하면 게임 화면도 공개됩니다.\n사진의 채팅·캐릭터 이름을 확인한 뒤 전송해 주세요. 설정 파일은 보내지 않습니다."));
             EditText name = new EditText(c); name.setSingleLine(true); name.setTextColor(Color.WHITE);
             name.setHintTextColor(0xffa0acc0); name.setHint("처음 한 번 닉네임 입력 (1~20자)"); name.setText(prefs(c).getString("nickname", "")); body.addView(name);
             TextView preview = text(c, "오류: "+report.optString("stop_reason")+"\n버전: "+report.optString("app_version")+"\n\n"+report.optString("logs"));
             ScrollView scroll = new ScrollView(c); scroll.addView(preview); body.addView(scroll, new LinearLayout.LayoutParams(-1, Math.round(180*c.getResources().getDisplayMetrics().density)));
+            CheckBox includePhoto=new CheckBox(c);includePhoto.setTextColor(Color.WHITE);
+            JSONObject photo=report.optJSONObject("screenshot");
+            includePhoto.setText("화면 사진도 포함해 공개 전송");includePhoto.setChecked(photo!=null);includePhoto.setEnabled(photo!=null);
+            if(photo!=null){addPhoto(c,body,photo,120);body.addView(text(c,"오류 직전 게임 화면 · "+new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss",java.util.Locale.ROOT).format(new java.util.Date(photo.optLong("captured_at")))));}
+            else body.addView(text(c,"저장된 오류 직전 화면이 없습니다."));
+            body.addView(includePhoto);
             TextView status = text(c, "취소하면 전송하지 않습니다."); body.addView(status);
-            AlertDialog dialog = new AlertDialog.Builder(c).setTitle("오류 정보 보내기").setView(body)
+            ScrollView consentScroll=new ScrollView(c);consentScroll.addView(body);
+            AlertDialog dialog = new AlertDialog.Builder(c).setTitle("오류 정보 보내기").setView(consentScroll)
                 .setPositiveButton("확인 · 공개 전송", null).setNegativeButton("취소", null).create();
             if (overlay) dialog.getWindow().setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
             prompt = dialog; sending = false;
@@ -162,13 +171,15 @@ public final class PublicErrors {
                     nick = nickname(name.getText().toString());
                     if (!prefs(c).edit().putString("nickname", nick).commit()) throw new IOException();
                 } catch (Exception e) { name.setError("닉네임을 1~20자로 입력하고 저장 공간을 확인해 주세요."); return; }
-                sending=true; yes.setEnabled(false); no.setEnabled(false); name.setEnabled(false); status.setText("오류 정보를 보내는 중…");
+                final boolean sendPhoto=includePhoto.isChecked();
+                includePhoto.setEnabled(false);sending=true; yes.setEnabled(false); no.setEnabled(false); name.setEnabled(false); status.setText("오류 정보를 보내는 중…");
                 IO.execute(() -> {
                     String error=null;
                     try {
                         JSONObject fields = new JSONObject();
                         for (String key:new String[]{"platform","app_version","stop_reason","logs","content","occurred_at"}) fields.put(key, report.opt(key));
-                        call(new JSONObject().put("op","errors_submit").put("report_id", report.getString("id"))
+                        if(sendPhoto&&photo!=null)fields.put("screenshot",photo);
+                        call(new JSONObject().put("consent_screenshot",sendPhoto).put("op","errors_submit").put("report_id", report.getString("id"))
                             .put("nickname",nick).put("consent_public",true).put("report",fields));
                         mark(c,report.getString("id"),"sent");
                     } catch(Exception e) { error="전송하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요."; }
@@ -176,7 +187,7 @@ public final class PublicErrors {
                     MAIN.post(() -> {
                         sending=false; if (!dialog.isShowing()) return;
                         if (failure==null) { Toast.makeText(c,"오류 정보를 보냈습니다.",Toast.LENGTH_SHORT).show(); dialog.dismiss(); }
-                        else { status.setText(failure); yes.setEnabled(true); no.setEnabled(true); name.setEnabled(true); }
+                        else { status.setText(failure);includePhoto.setEnabled(photo!=null); yes.setEnabled(true); no.setEnabled(true); name.setEnabled(true); }
                     });
                 });
             });
@@ -192,7 +203,7 @@ public final class PublicErrors {
             if(connection.getResponseCode()!=200) throw new IOException();
             ByteArrayOutputStream data=new ByteArrayOutputStream(); byte[] block=new byte[4096];
             try(InputStream in=connection.getInputStream()) {
-                int count; while((count=in.read(block))!=-1) { if(data.size()+count>200000) throw new IOException(); data.write(block,0,count); }
+                int count; while((count=in.read(block))!=-1) { if(data.size()+count>700000) throw new IOException(); data.write(block,0,count); }
             }
             JSONObject result=new JSONObject(new String(data.toByteArray(),StandardCharsets.UTF_8));
             if(!result.optBoolean("ok")) throw new IOException(); return result;
@@ -233,6 +244,18 @@ public final class PublicErrors {
         controls.addView(button(a,"다음",()-> { if(!busy[0]&&offset[0]+20<total[0]) { offset[0]+=20;refresh[0].run(); } }));
         controls.addView(button(a,"새로고침",refresh[0])); refresh[0].run();
     }
+    private static void addPhoto(Context c,LinearLayout body,JSONObject photo,int dp) {
+        try {
+            String encoded=photo.optString("data");if(encoded.length()>174764||!"image/jpeg".equals(photo.optString("mime")))return;
+            byte[] bytes=android.util.Base64.decode(encoded,android.util.Base64.DEFAULT);if(bytes.length>131072)return;
+            android.graphics.BitmapFactory.Options info=new android.graphics.BitmapFactory.Options();info.inJustDecodeBounds=true;
+            android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,info);
+            if(info.outWidth<1||info.outHeight<1||info.outWidth>960||info.outHeight>960)return;
+            android.graphics.Bitmap bitmap=android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length);
+            if(bitmap==null)return;ImageView view=new ImageView(c);view.setImageBitmap(bitmap);view.setAdjustViewBounds(true);view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            body.addView(view,new LinearLayout.LayoutParams(-1,Math.round(dp*c.getResources().getDisplayMetrics().density)));
+        }catch(Exception|OutOfMemoryError ignored){}
+    }
     private static void detail(Activity a,String id) {
         IO.execute(()-> {
             JSONObject result=null;
@@ -243,7 +266,10 @@ public final class PublicErrors {
                 if(r==null) { Toast.makeText(a,"오류 기록을 불러오지 못했습니다.",Toast.LENGTH_SHORT).show();return; }
                 StringBuilder message=new StringBuilder();
                 for(String key:new String[]{"nickname","platform","app_version","occurred_at","stop_reason","logs"}) message.append(key).append(": ").append(r.optString(key)).append("\n\n");
-                ScrollView scroll=new ScrollView(a); LinearLayout content=column(a); content.addView(text(a,message.toString()));scroll.addView(content);
+                ScrollView scroll=new ScrollView(a); LinearLayout content=column(a); content.addView(text(a,message.toString()));
+                if(r.optJSONObject("screenshot")!=null)addPhoto(a,content,r.optJSONObject("screenshot"),480);
+                else content.addView(text(a,"이 기록에는 화면 사진이 없습니다."));
+                scroll.addView(content);
                 AlertDialog d=new AlertDialog.Builder(a).setTitle("오류 상세").setView(scroll).setPositiveButton("닫기",null).show(); cat(d.getButton(-1));
             });
         });
