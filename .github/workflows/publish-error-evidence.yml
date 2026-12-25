@@ -1,0 +1,14 @@
+name: Publish error report evidence
+on:
+  push:
+    branches: ['publish/error-evidence-1.2.69']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish signed error evidence update
+        run: python3 release-parts/publish.py

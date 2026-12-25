@@ -1,0 +1,128 @@
+--- a/kr/abyss/helper/MacroService$4.smali
++++ b/kr/abyss/helper/MacroService$4.smali
+@@ -280,6 +280,8 @@
+ 
+     .line 484
+     :cond_0
++    invoke-static {p5}, Lkr/abyss/helper/Evidence;->accept(Landroid/graphics/Bitmap;)V
++
+     iget-object p1, p0, Lkr/abyss/helper/MacroService$4;->this$0:Lkr/abyss/helper/MacroService;
+ 
+     iget-object p1, p1, Lkr/abyss/helper/MacroService;->performance:Lkr/abyss/helper/PerformancePolicy;
+@@ -554,6 +556,8 @@
+ 
+     .line 495
+     :cond_0
++    invoke-static {p5}, Lkr/abyss/helper/Evidence;->accept(Landroid/graphics/Bitmap;)V
++
+     iget-object p1, p0, Lkr/abyss/helper/MacroService$4;->this$0:Lkr/abyss/helper/MacroService;
+ 
+     iget-object p1, p1, Lkr/abyss/helper/MacroService;->performance:Lkr/abyss/helper/PerformancePolicy;
+@@ -1481,6 +1485,10 @@
+     :goto_1
+     nop
+ 
++    iget-object v1, v15, Lkr/abyss/helper/MacroService$4;->this$0:Lkr/abyss/helper/MacroService;
++
++    invoke-static {v1, v13}, Lkr/abyss/helper/Evidence;->frame(Landroid/content/Context;Landroid/graphics/Bitmap;)V
++
+     .line 473
+     :try_start_8
+     iget-object v1, v15, Lkr/abyss/helper/MacroService$4;->this$0:Lkr/abyss/helper/MacroService;
+--- a/kr/abyss/helper/MacroService.smali
++++ b/kr/abyss/helper/MacroService.smali
+@@ -923,6 +923,8 @@
+ 
+ .method beginRun()V
+     .locals 6
++
++    invoke-static {p0}, Lkr/abyss/helper/Evidence;->begin(Landroid/content/Context;)V
+ 
+     .line 368
+     const-string v0, "config"
+@@ -7305,6 +7307,8 @@
+     return-void
+ 
+     :cond_0
++    invoke-static {p1}, Lkr/abyss/helper/Evidence;->log(Ljava/lang/String;)V
++
+     iput-object p1, p0, Lkr/abyss/helper/MacroService;->last:Ljava/lang/String;
+ 
+     iget-object p2, p0, Lkr/abyss/helper/MacroService;->state:Landroid/widget/TextView;
+--- a/kr/abyss/helper/MainActivity.smali
++++ b/kr/abyss/helper/MainActivity.smali
+@@ -5511,7 +5511,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.68"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.69"
+ 
+     const/16 v3, 0xb
+ 
+--- a/kr/abyss/helper/MobileDiagnostics.smali
++++ b/kr/abyss/helper/MobileDiagnostics.smali
+@@ -244,7 +244,9 @@
+ .end method
+ 
+ .method private recoverExit(Landroid/app/ApplicationExitInfo;)V
+-    .locals 8
++    .locals 9
++
++    move-object v8, p1
+ 
+     .line 95
+     invoke-virtual {p1}, Landroid/app/ApplicationExitInfo;->getTimestamp()J
+@@ -349,7 +351,9 @@
+ 
+     move-result-object v3
+ 
+-    const-string v5, "Android \uc885\ub8cc \uae30\ub85d \u00b7 \ub2e4\uc74c \uc2e4\ud589\uc5d0\uc11c \ud655\uc778 \u00b7 \ucf58\ud150\uce20\ub294 \ud604\uc7ac \uc124\uc815 \uae30\uc900"
++    invoke-static {v8}, Lkr/abyss/helper/Evidence;->exit(Landroid/app/ApplicationExitInfo;)Ljava/lang/String;
++
++    move-result-object v5
+ 
+     move-object v0, p0
+ 
+--- a/kr/abyss/helper/ReleaseInfo.smali
++++ b/kr/abyss/helper/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x59
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.68"
++.field public static final CODE:I = 0x5a
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.69"
+ 
+ 
+ # instance fields
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4 \ud14c\ub9c8\u00b7BGM\uc744 \ud55c\uad6d \uc2dc\uac04 12\uc6d431\uc77c\uae4c\uc9c0 \uc5f0\uc7a5 \u00b7 1\uc6d41\uc77c \uc790\ub3d9 \ubcf5\uc6d0\u00b7\uc815\uc9c0"
++    const-string v0, "오류 직전 게임 화면과 진행 로그 보관 · 전송 전 사진 확인 · PC 오류 ZIP에 사진과 기록 포함"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x59
+-
+-    const-string v2, "1.2.68"
++    const/16 v1, 0x5a
++
++    const-string v2, "1.2.69"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4 \ud14c\ub9c8 \uae30\uac04 \uc5f0\uc7a5"
++    const-string v4, "오류 화면·진행 로그 첨부"
+ 
+     const-string v5, ""
+ 
