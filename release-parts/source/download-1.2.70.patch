@@ -1,0 +1,53 @@
+--- a/kr/abyss/helper/MainActivity.smali
++++ b/kr/abyss/helper/MainActivity.smali
+@@ -5511,7 +5511,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.69"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.70"
+ 
+     const/16 v3, 0xb
+ 
+--- a/kr/abyss/helper/ReleaseInfo.smali
++++ b/kr/abyss/helper/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x5a
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.69"
++.field public static final CODE:I = 0x5b
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.70"
+ 
+ 
+ # instance fields
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\uc624\ub958 \uc9c1\uc804 \uac8c\uc784 \ud654\uba74\uacfc \uc9c4\ud589 \ub85c\uadf8 \ubcf4\uad00 \u00b7 \uc804\uc1a1 \uc804 \uc0ac\uc9c4 \ud655\uc778 \u00b7 PC \uc624\ub958 ZIP\uc5d0 \uc0ac\uc9c4\uacfc \uae30\ub85d \ud3ec\ud568"
++    const-string v0, "오류 상세·전송 확인창에 파일 다운로드 추가 · 다운로드/냐크로에 사진·로그·닉네임 ZIP 저장"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x5a
+-
+-    const-string v2, "1.2.69"
++    const/16 v1, 0x5b
++
++    const-string v2, "1.2.70"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "\uc624\ub958 \ud654\uba74\u00b7\uc9c4\ud589 \ub85c\uadf8 \ucca8\ubd80"
++    const-string v4, "오류 파일 다운로드"
+ 
+     const-string v5, ""
+ 

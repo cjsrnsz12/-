@@ -1,0 +1,1 @@
+package android.provider;public class MediaStore {public static final String VOLUME_EXTERNAL_PRIMARY="external_primary";public static class Downloads {public static android.net.Uri getContentUri(String v){return android.net.Uri.parse("content://media/"+v+"/downloads");}}}
