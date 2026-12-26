@@ -1,0 +1,16 @@
+name: Verify alternate updater download
+on:
+  push:
+    branches: ['publish/update-delivery-1.2.71']
+permissions:
+  contents: write
+jobs:
+  delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish and download identical verified APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 release-delivery/publish.py
