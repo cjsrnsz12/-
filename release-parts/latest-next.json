@@ -1,0 +1,21 @@
+{
+  "versionCode": 92,
+  "versionName": "1.2.71",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/d9f4e906a53d6ab2ff7f34c3d38cbddd25e9ec7a/AbyssHelper-latest.apk",
+  "releaseType": "fix",
+  "updateType": "fix",
+  "headline": "업데이트 버튼 반응 개선",
+  "features": [],
+  "highlights": [
+    "다운로드 브라우저 선택창·실패 안내",
+    "실제 설치 버전으로 업데이트 판정"
+  ],
+  "improvements": [],
+  "fixes": [
+    "업데이트 다운로드 버튼이 명시적으로 브라우저 선택창을 열고 진행 방법을 표시합니다.",
+    "링크 실행 실패 시 안내·주소 복사·재시도를 제공합니다.",
+    "예전 버전 번호로 비교하던 업데이트 화면을 실제 설치 버전 기준으로 수정했습니다.",
+    "열려 있는 안내창 때문에 버튼 동작이 거절될 때 재시도 안내를 표시합니다."
+  ],
+  "releaseNotes": "1.2.71\n업데이트 다운로드 버튼 반응 개선\n브라우저 선택창·실패 안내·링크 복사\n설치 버전 기준 업데이트 판정 수정"
+}

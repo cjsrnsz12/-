@@ -1,0 +1,14 @@
+name: Publish update button fix
+on:
+  push:
+    branches: ['publish/update-button-1.2.71']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish signed updater fix
+        run: python3 release-parts/publish.py

@@ -1,0 +1,163 @@
+--- a/kr/abyss/helper/MainActivity.smali
++++ b/kr/abyss/helper/MainActivity.smali
+@@ -5511,7 +5511,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.70"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.71"
+ 
+     const/16 v3, 0xb
+ 
+--- a/kr/abyss/helper/ReleaseInfo.smali
++++ b/kr/abyss/helper/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x5b
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.70"
++.field public static final CODE:I = 0x5c
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.71"
+ 
+ 
+ # instance fields
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\uc624\ub958 \uc0c1\uc138\u00b7\uc804\uc1a1 \ud655\uc778\ucc3d\uc5d0 \ud30c\uc77c \ub2e4\uc6b4\ub85c\ub4dc \ucd94\uac00 \u00b7 \ub2e4\uc6b4\ub85c\ub4dc/\ub0d0\ud06c\ub85c\uc5d0 \uc0ac\uc9c4\u00b7\ub85c\uadf8\u00b7\ub2c9\ub124\uc784 ZIP \uc800\uc7a5"
++    const-string v0, "다운로드 브라우저 선택창 표시 · 링크 열기 실패 안내·복사 · 설치 버전 기준 업데이트 판정"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x5b
+-
+-    const-string v2, "1.2.70"
++    const/16 v1, 0x5c
++
++    const-string v2, "1.2.71"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "\uc624\ub958 \ud30c\uc77c \ub2e4\uc6b4\ub85c\ub4dc"
++    const-string v4, "업데이트 버튼 반응 개선"
+ 
+     const-string v5, ""
+ 
+--- a/kr/abyss/helper/UpdateUi$Notice.smali
++++ b/kr/abyss/helper/UpdateUi$Notice.smali
+@@ -96,25 +96,11 @@
+ .end method
+ 
+ .method private synthetic lambda$show$1()V
+-    .locals 4
+-
+-    .line 64
++    .locals 3
+     iget-object v0, p0, Lkr/abyss/helper/UpdateUi$Notice;->activity:Landroid/app/Activity;
+-
+-    new-instance v1, Landroid/content/Intent;
+-
+-    iget-object v2, p0, Lkr/abyss/helper/UpdateUi$Notice;->downloadUrl:Ljava/lang/String;
+-
+-    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+-
+-    move-result-object v2
+-
+-    const-string v3, "android.intent.action.VIEW"
+-
+-    invoke-direct {v1, v3, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+-
+-    invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+-
++    iget-object v1, p0, Lkr/abyss/helper/UpdateUi$Notice;->downloadUrl:Ljava/lang/String;
++    iget-object v2, p0, Lkr/abyss/helper/UpdateUi$Notice;->state:Landroid/widget/TextView;
++    invoke-static {v0, v1, v2}, Lkr/abyss/helper/UpdateLinks;->open(Landroid/app/Activity;Ljava/lang/String;Landroid/widget/TextView;)V
+     return-void
+ .end method
+ 
+@@ -757,7 +743,9 @@
+     .line 80
+     iget v0, p1, Lkr/abyss/helper/ReleaseInfo;->code:I
+ 
+-    const/16 v1, 0x4c
++    iget-object v1, p0, Lkr/abyss/helper/UpdateUi$Notice;->activity:Landroid/app/Activity;
++    invoke-static {v1}, Lkr/abyss/helper/UpdateLinks;->installedCode(Landroid/content/Context;)I
++    move-result v1
+ 
+     const/4 v2, 0x0
+ 
+@@ -900,6 +888,8 @@
+ 
+     .line 84
+     iget-object p1, p1, Lkr/abyss/helper/ReleaseInfo;->url:Ljava/lang/String;
++    invoke-static {p1}, Lkr/abyss/helper/UpdateLinks;->link(Ljava/lang/String;)Ljava/lang/String;
++    move-result-object p1
+ 
+     iput-object p1, p0, Lkr/abyss/helper/UpdateUi$Notice;->downloadUrl:Ljava/lang/String;
+ 
+--- a/kr/abyss/helper/UpdateUi$Panel.smali
++++ b/kr/abyss/helper/UpdateUi$Panel.smali
+@@ -111,6 +111,11 @@
+     const/4 v0, 0x0
+ 
+     invoke-virtual {p0, v0}, Lkr/abyss/helper/UpdateUi$Panel;->open(Lorg/json/JSONObject;)Landroid/app/AlertDialog;
++    move-result-object v0
++    if-nez v0, :cond_0
++    iget-object v0, p0, Lkr/abyss/helper/UpdateUi$Panel;->activity:Landroid/app/Activity;
++    invoke-static {v0}, Lkr/abyss/helper/UpdateLinks;->blocked(Landroid/app/Activity;)V
++    :cond_0
+ 
+     return-void
+ .end method
+@@ -141,7 +146,9 @@
+     :goto_0
+     iget v1, v0, Lkr/abyss/helper/ReleaseInfo;->code:I
+ 
+-    const/16 v2, 0x4c
++    iget-object v2, p0, Lkr/abyss/helper/UpdateUi$Panel;->activity:Landroid/app/Activity;
++    invoke-static {v2}, Lkr/abyss/helper/UpdateLinks;->installedCode(Landroid/content/Context;)I
++    move-result v2
+ 
+     if-le v1, v2, :cond_1
+ 
+@@ -248,7 +255,9 @@
+ 
+     const-string v1, "update_info_seen"
+ 
+-    const/16 v2, 0x4c
++    iget-object v2, p0, Lkr/abyss/helper/UpdateUi$Panel;->activity:Landroid/app/Activity;
++    invoke-static {v2}, Lkr/abyss/helper/UpdateLinks;->installedCode(Landroid/content/Context;)I
++    move-result v2
+ 
+     invoke-interface {p1, v1, v2}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+ 
+@@ -272,7 +281,9 @@
+ 
+     iget v2, v0, Lkr/abyss/helper/ReleaseInfo;->code:I
+ 
+-    const/16 v3, 0x4c
++    iget-object v3, p0, Lkr/abyss/helper/UpdateUi$Panel;->activity:Landroid/app/Activity;
++    invoke-static {v3}, Lkr/abyss/helper/UpdateLinks;->installedCode(Landroid/content/Context;)I
++    move-result v3
+ 
+     if-le v2, v3, :cond_0
+ 
+@@ -333,7 +344,9 @@
+ 
+     move-result v0
+ 
+-    const/16 v1, 0x4c
++    iget-object v1, p0, Lkr/abyss/helper/UpdateUi$Panel;->activity:Landroid/app/Activity;
++    invoke-static {v1}, Lkr/abyss/helper/UpdateLinks;->installedCode(Landroid/content/Context;)I
++    move-result v1
+ 
+     if-ge v0, v1, :cond_0
+ 
