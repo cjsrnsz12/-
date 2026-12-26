@@ -1,3 +1,11 @@
+# 현재 릴리스: 1.2.70 오류 파일 다운로드
+
+versionCode91 / versionName1.2.70. 사용자가 공유 대신 다운로드를 요청했습니다. PublicErrors 로컬 전송 확인창과 공개 오류 상세의 파일 다운로드 버튼은 ErrorZip으로 사진·촬영 시각·당시 로그·닉네임을 묶어 ErrorDownload로 Download/냐크로에 저장합니다. 로컬 자료는 공개 등록 없이 저장하며 사진 포함 선택을 따릅니다. 첫 로컬 저장은 기존 닉네임 검증/저장을 사용합니다. 고정 ZIP 항목 이름·32k 로그 정제·JPEG128KiB/960px 검사·Unicode 파일명 처리를 사용하며 설정/자격 정보는 넣지 않습니다.
+
+MediaStore.Downloads/외부 기본 볼륨에 IS_PENDING=1로 만들고 ZIP을 닫은 뒤0으로 갱신하며 실패 시 생성한 항목을 삭제합니다. 저장은 단일 worker이며 완료 위치·실패 안내를 보여 줍니다. 추가 권한·공유 Intent·FileProvider·다른 앱 실행은 없습니다. 사용자가 내려받은 ZIP을 ChatGPT에 직접 첨부합니다. 기존 공개 전송 동의·오류 기록·사진 수집·게임 동작은 유지합니다.
+
+실제 Java/JVM 대역 검사로 ZIP 사진/로그/닉네임·사진 제외·자격 정보 정제·Unicode 파일명·다운로드 pending/쓰기/완료·실패 정리와 기존 Evidence/공개 오류 검사를 통과했습니다. 기존 서명·16KB 정렬·패키지·ZIP·최종 DEX 재분해 비교에서244개 클래스 중 PublicErrors/버전 및 새 다운로드 helpers만 변경했고 증거 수집·게임·제스처·BGM·리소스는 동일합니다. Manifest는 버전만 바꿨습니다. 실제 Android 기기 MediaStore 저장·UI는 미검증입니다. maintenance/public-errors의 소스·검사·download-1.2.70.patch를 참조하세요.
+
 # 현재 릴리스: 1.2.69 오류 직전 게임 화면·진행 로그 첨부
 
 versionCode90 / versionName1.2.69. Evidence는 기존 자른/마스킹된 게임 분석 화면을3초 간격으로 압축하고 기존 전경·영역·세션·GestureGate 확인을 모두 통과한 프레임만 보관합니다. JPEG 최대960px·128KiB, 진행 로그28k자, 이전2개+현재 실행3개를 로컬 AtomicFile로 기록하며 저장 작업은 단일 병합 worker입니다. 오류 시점에 해당하는 실행의 로그·사진을 PublicErrors.queue에서 고정합니다. 다른 실행·미래·30초 이상 지난 사진은 제외합니다. 갑작스러운 종료의 마지막 저장 진행 중 자료는 누락될 수 있고 과거 누락 자료는 복구하지 못합니다. Android 종료 사유·status·description도 기록하되 이진 tombstone은 읽지 않습니다.

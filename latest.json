@@ -1,21 +1,21 @@
 {
-  "versionCode": 90,
-  "versionName": "1.2.69",
-  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/ce52d6556129c1775aa3cafc5f4d430f495d2e2e/AbyssHelper-latest.apk",
+  "versionCode": 91,
+  "versionName": "1.2.70",
+  "apkUrl": "https://raw.githubusercontent.com/cjsrnsz12/-/d9f4e906a53d6ab2ff7f34c3d38cbddd25e9ec7a/AbyssHelper-latest.apk",
   "releaseType": "improvement",
   "updateType": "improvement",
-  "headline": "오류 화면·진행 로그 첨부",
+  "headline": "오류 파일 다운로드",
   "features": [],
   "highlights": [
-    "오류 직전 게임 화면과 당시 진행 로그 보관",
-    "사진 미리보기·포함 선택 및 PC ZIP 첨부"
+    "오류 사진·로그·닉네임 ZIP 다운로드",
+    "다운로드/냐크로 폴더에 저장"
   ],
   "improvements": [
-    "오류 직전 게임 화면과 당시 진행 로그를 오류 파일에 함께 담습니다.",
-    "전송 확인창에서 사진을 미리 보고 포함 여부를 선택할 수 있습니다.",
-    "갑작스러운 종료 뒤에도 최근 저장 기록을 복구하고 Android 종료 사유를 남깁니다.",
-    "PC 오류 ZIP에 사진·진행 기록·촬영 시각이 포함됩니다. 이전 버전의 누락 자료는 복구하지 못합니다."
+    "오류 전송 확인창과 오류 상세에 파일 다운로드 버튼을 추가했습니다.",
+    "사진·촬영 시각·진행 로그·닉네임을 ZIP으로 묶어 다운로드/냐크로 폴더에 저장합니다.",
+    "로컬 오류는 공개 보관함에 등록하지 않고도 파일로 저장할 수 있으며 사진 포함 선택을 따릅니다.",
+    "저장한 ZIP을 ChatGPT에 직접 첨부할 수 있습니다."
   ],
   "fixes": [],
-  "releaseNotes": "1.2.69\n오류 직전 게임 화면·진행 로그 보관\n전송 전 사진 미리보기·포함 선택\n비정상 종료 후 기록 복구\nPC 오류 ZIP에 사진·기록 첨부"
+  "releaseNotes": "1.2.70\n오류 파일 다운로드\n사진·로그·닉네임 ZIP 저장\n다운로드/냐크로 폴더 저장\n사진 포함 여부 선택 유지"
 }
