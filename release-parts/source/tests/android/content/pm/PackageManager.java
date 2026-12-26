@@ -1,0 +1,1 @@
+package android.content.pm;public class PackageManager {public boolean fail;public long code=91;public PackageInfo getPackageInfo(String name,int flags){if(fail)throw new IllegalStateException();if(!name.equals("kr.abyss.helper"))throw new AssertionError();PackageInfo info=new PackageInfo();info.code=code;return info;}}

@@ -1,0 +1,19 @@
+name: Publish Android download center connection
+on:
+  push:
+    branches: [publish/download-center-1.2.72]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Verify signed APK and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python release-parts/publish.py

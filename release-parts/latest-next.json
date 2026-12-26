@@ -1,0 +1,18 @@
+{
+  "versionCode": 93,
+  "versionName": "1.2.72",
+  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.72/Nyacro-1.2.72.apk",
+  "releaseType": "improvement",
+  "updateType": "improvement",
+  "headline": "다운로드 센터 연결",
+  "features": [],
+  "highlights": [
+    "업데이트 버튼 다운로드 센터 연결"
+  ],
+  "improvements": [
+    "업데이트 다운로드 버튼을 냐크로 다운로드 센터에 연결했습니다.",
+    "브라우저 선택·실패 안내·주소 복사·재시도를 유지합니다."
+  ],
+  "fixes": [],
+  "releaseNotes": "1.2.72\n업데이트 버튼 다운로드 센터 연결\n브라우저 선택·실패 안내·주소 복사 유지"
+}

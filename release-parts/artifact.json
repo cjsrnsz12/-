@@ -1,0 +1,26 @@
+{
+  "base_main": "f6f7cfa81d0ecab076e2490472ad4ecc70181e69",
+  "parts": [
+    {
+      "path": "release-parts/part0.bin",
+      "sha": "72b1867b32f0f09ff054a5a509bbc334e1c37a45",
+      "size": 9437184
+    },
+    {
+      "path": "release-parts/part1.bin",
+      "sha": "009f7d2889af0323da9f0d7c0e9a441b918820ca",
+      "size": 9437184
+    },
+    {
+      "path": "release-parts/part2.bin",
+      "sha": "24a002c7b4121f542a04efc70a38d333962abac3",
+      "size": 7951013
+    }
+  ],
+  "artifact": {
+    "size": 26825381,
+    "sha": "65a82a74bceb58ae8bf526a885e7f00990f5e7bc",
+    "sha256": "5d52321b482e278998ccb06d56d1c3da2ddb3b8eb098405bea6d8d6880d0beaf",
+    "certificate": "eff93d55544a040ed64fa197e23205e7e9f7d57708a7ee6c6f5fa00c4733b6f8"
+  }
+}
