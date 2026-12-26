@@ -143,14 +143,14 @@ public final class PublicErrors {
             ScrollView scroll = new ScrollView(c); scroll.addView(preview); body.addView(scroll, new LinearLayout.LayoutParams(-1, Math.round(180*c.getResources().getDisplayMetrics().density)));
             CheckBox includePhoto=new CheckBox(c);includePhoto.setTextColor(Color.WHITE);
             JSONObject photo=report.optJSONObject("screenshot");
-            includePhoto.setText("화면 사진도 포함해 공개 전송");includePhoto.setChecked(photo!=null);includePhoto.setEnabled(photo!=null);
+            includePhoto.setText("화면 사진도 포함");includePhoto.setChecked(photo!=null);includePhoto.setEnabled(photo!=null);
             if(photo!=null){addPhoto(c,body,photo,120);body.addView(text(c,"오류 직전 게임 화면 · "+new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss",java.util.Locale.ROOT).format(new java.util.Date(photo.optLong("captured_at")))));}
             else body.addView(text(c,"저장된 오류 직전 화면이 없습니다."));
             body.addView(includePhoto);
-            TextView status = text(c, "취소하면 전송하지 않습니다."); body.addView(status);
+            TextView status = text(c, "파일 다운로드는 공개 보관함에 등록하지 않습니다. 저장한 ZIP을 ChatGPT에 직접 첨부해 주세요."); body.addView(status);
             ScrollView consentScroll=new ScrollView(c);consentScroll.addView(body);
             AlertDialog dialog = new AlertDialog.Builder(c).setTitle("오류 정보 보내기").setView(consentScroll)
-                .setPositiveButton("확인 · 공개 전송", null).setNegativeButton("취소", null).create();
+                .setPositiveButton("확인 · 공개 전송", null).setNegativeButton("취소", null).setNeutralButton("파일 다운로드",null).create();
             if (overlay) dialog.getWindow().setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
             prompt = dialog; sending = false;
             Runnable cancel = () -> {
@@ -162,7 +162,17 @@ public final class PublicErrors {
             dialog.setOnCancelListener(d -> cancel.run());
             dialog.setOnDismissListener(d -> { prompt=null; MAIN.postDelayed(() -> offer(fallback, false), 300); });
             dialog.show();
-            Button yes=dialog.getButton(-1), no=dialog.getButton(-2); cat(yes); cat(no);
+            Button yes=dialog.getButton(-1), no=dialog.getButton(-2), download=dialog.getButton(-3); cat(yes); cat(no);cat(download);
+            download.setOnClickListener(v->{
+                if(sending)return;
+                try{
+                    String nick=nickname(name.getText().toString());
+                    if(!prefs(c).edit().putString("nickname",nick).commit())throw new IOException();
+                    JSONObject local=new JSONObject(report.toString()).put("nickname",nick);
+                    if(!includePhoto.isChecked())local.remove("screenshot");
+                    ErrorDownload.save(c,local);
+                }catch(Exception e){name.setError("닉네임을 1~20자로 입력하고 저장 공간을 확인해 주세요.");}
+            });
             no.setOnClickListener(v -> cancel.run());
             dialog.setOnKeyListener((d,key,event)-> sending && key==KeyEvent.KEYCODE_BACK);
             yes.setOnClickListener(v -> {
@@ -172,7 +182,7 @@ public final class PublicErrors {
                     if (!prefs(c).edit().putString("nickname", nick).commit()) throw new IOException();
                 } catch (Exception e) { name.setError("닉네임을 1~20자로 입력하고 저장 공간을 확인해 주세요."); return; }
                 final boolean sendPhoto=includePhoto.isChecked();
-                includePhoto.setEnabled(false);sending=true; yes.setEnabled(false); no.setEnabled(false); name.setEnabled(false); status.setText("오류 정보를 보내는 중…");
+                includePhoto.setEnabled(false);sending=true;download.setEnabled(false); yes.setEnabled(false); no.setEnabled(false); name.setEnabled(false); status.setText("오류 정보를 보내는 중…");
                 IO.execute(() -> {
                     String error=null;
                     try {
@@ -187,7 +197,7 @@ public final class PublicErrors {
                     MAIN.post(() -> {
                         sending=false; if (!dialog.isShowing()) return;
                         if (failure==null) { Toast.makeText(c,"오류 정보를 보냈습니다.",Toast.LENGTH_SHORT).show(); dialog.dismiss(); }
-                        else { status.setText(failure);includePhoto.setEnabled(photo!=null); yes.setEnabled(true); no.setEnabled(true); name.setEnabled(true); }
+                        else { status.setText(failure);download.setEnabled(true);includePhoto.setEnabled(photo!=null); yes.setEnabled(true); no.setEnabled(true); name.setEnabled(true); }
                     });
                 });
             });
@@ -270,7 +280,8 @@ public final class PublicErrors {
                 if(r.optJSONObject("screenshot")!=null)addPhoto(a,content,r.optJSONObject("screenshot"),480);
                 else content.addView(text(a,"이 기록에는 화면 사진이 없습니다."));
                 scroll.addView(content);
-                AlertDialog d=new AlertDialog.Builder(a).setTitle("오류 상세").setView(scroll).setPositiveButton("닫기",null).show(); cat(d.getButton(-1));
+                AlertDialog d=new AlertDialog.Builder(a).setTitle("오류 상세").setView(scroll).setPositiveButton("닫기",null).setNeutralButton("파일 다운로드",null).show();cat(d.getButton(-1));cat(d.getButton(-3));
+                d.getButton(-3).setOnClickListener(v->ErrorDownload.save(a,r));
             });
         });
     }
