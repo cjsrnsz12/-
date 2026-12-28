@@ -103,12 +103,12 @@ public final class Evidence {
                     if(t>started&&t<=happened){chosen=j;started=t;}
                 }catch(Exception ignored){}
             }
-            String explanation=report.optString("logs");
+            String explanation=report.optString("logs")+CrashJournal.recent(c,happened,started);
             if(chosen!=null&&happened-started<=86400000L){
                 report.put("logs",PublicErrors.scrub(chosen.optString("logs")+"\n[종료 정보]\n"+explanation,32000));
                 JSONObject photo=chosen.optJSONObject("screenshot");
                 if(photo!=null&&near(started,photo.optLong("captured_at"),happened))report.put("screenshot",new JSONObject(photo.toString()));
-            }
+            }else if(!explanation.equals(report.optString("logs")))report.put("logs",PublicErrors.scrub(explanation,32000));
         }catch(Exception|OutOfMemoryError ignored){}
     }
 }
