@@ -1,0 +1,209 @@
+--- a/kr/abyss/helper/MainActivity.smali
++++ b/kr/abyss/helper/MainActivity.smali
+@@ -3889,6 +3889,7 @@
+     .line 24
+     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+ 
++    invoke-static {p0}, Lkr/abyss/helper/CrashJournal;->install(Landroid/content/Context;)V
+     invoke-static {p0}, Lkr/abyss/helper/MobileDiagnostics;->get(Landroid/content/Context;)Lkr/abyss/helper/MobileDiagnostics;
+ 
+     const-string v0, "config"
+@@ -5511,7 +5512,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.72"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.73"
+ 
+     const/16 v3, 0xb
+ 
+--- a/kr/abyss/helper/MacroService.smali
++++ b/kr/abyss/helper/MacroService.smali
+@@ -924,6 +924,7 @@
+ .method beginRun()V
+     .locals 6
+ 
++    invoke-static {p0}, Lkr/abyss/helper/CrashJournal;->install(Landroid/content/Context;)V
+     invoke-static {p0}, Lkr/abyss/helper/Evidence;->begin(Landroid/content/Context;)V
+ 
+     .line 368
+@@ -6361,6 +6362,7 @@
+ 
+     .line 518
+     :cond_3
++    :try_start_0
+     new-instance v12, Landroid/graphics/Path;
+ 
+     invoke-direct {v12}, Landroid/graphics/Path;-><init>()V
+@@ -6420,7 +6422,6 @@
+     invoke-direct/range {v1 .. v6}, Lkr/abyss/helper/MacroService$5;-><init>(Lkr/abyss/helper/MacroService;IJLjava/lang/String;)V
+ 
+     .line 523
+-    :try_start_0
+     iget-object v1, v7, Lkr/abyss/helper/MacroService;->handler:Landroid/os/Handler;
+ 
+     invoke-virtual {v7, v0, v11, v1}, Lkr/abyss/helper/MacroService;->dispatchGesture(Landroid/accessibilityservice/GestureDescription;Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;Landroid/os/Handler;)Z
+@@ -6448,6 +6449,8 @@
+     .line 524
+     :catch_0
+     move-exception v0
++
++    invoke-static {v7, v0}, Lkr/abyss/helper/CrashJournal;->record(Landroid/content/Context;Ljava/lang/Throwable;)V
+ 
+     iget-boolean v1, v7, Lkr/abyss/helper/MacroService;->destroyed:Z
+ 
+--- a/kr/abyss/helper/MacroService$4.smali
++++ b/kr/abyss/helper/MacroService$4.smali
+@@ -482,6 +482,13 @@
+ 
+     iget-object p2, p0, Lkr/abyss/helper/MacroService$4;->this$0:Lkr/abyss/helper/MacroService;
+ 
++    instance-of v0, p1, Ljava/lang/RuntimeException;
++    if-eqz v0, :cond_8
++    check-cast p1, Ljava/lang/RuntimeException;
++    invoke-static {p2, p5, p1}, Lkr/abyss/helper/FrameSafety;->recover(Lkr/abyss/helper/MacroService;Landroid/graphics/Bitmap;Ljava/lang/RuntimeException;)V
++    return-void
++
++    :cond_8
+     invoke-virtual {p2, p5}, Lkr/abyss/helper/MacroService;->finishCapture(Landroid/graphics/Bitmap;)V
+ 
+     throw p1
+@@ -891,6 +898,13 @@
+ 
+     iget-object p2, p0, Lkr/abyss/helper/MacroService$4;->this$0:Lkr/abyss/helper/MacroService;
+ 
++    instance-of v0, p1, Ljava/lang/RuntimeException;
++    if-eqz v0, :cond_10
++    check-cast p1, Ljava/lang/RuntimeException;
++    invoke-static {p2, p5, p1}, Lkr/abyss/helper/FrameSafety;->recover(Lkr/abyss/helper/MacroService;Landroid/graphics/Bitmap;Ljava/lang/RuntimeException;)V
++    return-void
++
++    :cond_10
+     invoke-virtual {p2, p5}, Lkr/abyss/helper/MacroService;->finishCapture(Landroid/graphics/Bitmap;)V
+ 
+     throw p1
+--- a/kr/abyss/helper/ReleaseInfo.smali
++++ b/kr/abyss/helper/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x5d
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.72"
++.field public static final CODE:I = 0x5e
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.73"
+ 
+ 
+ # instance fields
+@@ -262,7 +262,7 @@
+ 
+     check-cast p2, Ljava/lang/String;
+ 
+-    const-string v0, "\u2022 "
++    const-string v0, "• "
+ 
+     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+@@ -294,7 +294,7 @@
+ 
+     move-result-object v9
+ 
+-    const-string v0, "\uc5c5\ub370\uc774\ud2b8 \ubc84\ud2bc\uc744 \ub2e4\uc6b4\ub85c\ub4dc \uc13c\ud130\uc5d0 \uc5f0\uacb0 \u00b7 \uc124\uce58 \uc548\ub0b4\u00b7\ub300\uccb4 \ub2e4\uc6b4\ub85c\ub4dc \ub9c1\ud06c"
++    const-string v0, "클리어·장면 전환 처리 예외 방어 · 상세 오류 기록 첨부"
+ 
+     filled-new-array {v0}, [Ljava/lang/String;
+ 
+@@ -304,13 +304,13 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x5d
+-
+-    const-string v2, "1.2.72"
++    const/16 v1, 0x5e
++
++    const-string v2, "1.2.73"
+ 
+     const-string v3, "improvement"
+ 
+-    const-string v4, "\ub2e4\uc6b4\ub85c\ub4dc \uc13c\ud130 \uc5f0\uacb0"
++    const-string v4, "화면 전환 종료 방어"
+ 
+     const-string v5, ""
+ 
+@@ -427,7 +427,7 @@
+ 
+     move-result-object p0
+ 
+-    const-string p1, "\u2026"
++    const-string p1, "…"
+ 
+     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+@@ -457,7 +457,7 @@
+ 
+     if-eqz v0, :cond_0
+ 
+-    const-string v0, "\uc8fc\uc694 \uc5c5\ub370\uc774\ud2b8"
++    const-string v0, "주요 업데이트"
+ 
+     goto :goto_0
+ 
+@@ -472,7 +472,7 @@
+ 
+     if-eqz v0, :cond_1
+ 
+-    const-string v0, "\ubc84\uadf8 \uc218\uc815"
++    const-string v0, "버그 수정"
+ 
+     goto :goto_0
+ 
+@@ -487,12 +487,12 @@
+ 
+     if-eqz v0, :cond_2
+ 
+-    const-string v0, "\uac1c\uc120 \uc5c5\ub370\uc774\ud2b8"
++    const-string v0, "개선 업데이트"
+ 
+     goto :goto_0
+ 
+     :cond_2
+-    const-string v0, "\uc5c5\ub370\uc774\ud2b8"
++    const-string v0, "업데이트"
+ 
+     :goto_0
+     return-object v0
+@@ -507,19 +507,19 @@
+     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+ 
+     .line 22
+-    const-string v1, "\uc0c8\ub85c\uc6b4 \uae30\ub2a5"
++    const-string v1, "새로운 기능"
+ 
+     iget-object v2, p0, Lkr/abyss/helper/ReleaseInfo;->features:Ljava/util/List;
+ 
+     invoke-static {v0, v1, v2}, Lkr/abyss/helper/ReleaseInfo;->append(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/util/List;)V
+ 
+-    const-string v1, "\uac1c\uc120 \uc0ac\ud56d"
++    const-string v1, "개선 사항"
+ 
+     iget-object v2, p0, Lkr/abyss/helper/ReleaseInfo;->improvements:Ljava/util/List;
+ 
+     invoke-static {v0, v1, v2}, Lkr/abyss/helper/ReleaseInfo;->append(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/util/List;)V
+ 
+-    const-string v1, "\ubc84\uadf8 \uc218\uc815"
++    const-string v1, "버그 수정"
+ 
+     iget-object v2, p0, Lkr/abyss/helper/ReleaseInfo;->fixes:Ljava/util/List;
+ 
+@@ -540,7 +540,7 @@
+ 
+     if-eqz v1, :cond_0
+ 
+-    const-string v1, "\ubcc0\uacbd \ub0b4\uc6a9\uc740 \ubc30\ud3ec \ud398\uc774\uc9c0\uc5d0\uc11c \ud655\uc778\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4."
++    const-string v1, "변경 내용은 배포 페이지에서 확인할 수 있습니다."
+ 
+     goto :goto_0
+ 

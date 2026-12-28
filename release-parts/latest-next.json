@@ -1,0 +1,20 @@
+{
+  "versionCode": 94,
+  "versionName": "1.2.73",
+  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.73/Nyacro-1.2.73.apk",
+  "releaseType": "improvement",
+  "updateType": "improvement",
+  "headline": "화면 전환 종료 방어",
+  "features": [],
+  "highlights": [
+    "클리어·화면 전환 예외 종료 방어",
+    "상세 예외 기록 첨부"
+  ],
+  "improvements": [
+    "화면 전환 처리 중 예외가 발생하면 앱 전체 종료 대신 매크로를 중지하고 기존 오류 안내를 표시합니다.",
+    "터치 생성 과정의 예외 처리와 캡처 정리를 보강했습니다.",
+    "실제 예외 종류와 발생 위치를 정제해 오류 기록에 첨부합니다."
+  ],
+  "fixes": [],
+  "releaseNotes": "1.2.73\n클리어·화면 전환 예외 종료 방어\n터치 생성 오류 처리 보강\n상세 예외 기록 첨부"
+}
