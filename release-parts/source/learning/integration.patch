@@ -1,0 +1,68 @@
+--- a/smali/kr/abyss/helper/MainActivity.smali
++++ b/smali/kr/abyss/helper/MainActivity.smali
+@@ -4096,6 +4096,7 @@
+     iget-object p1, p0, Lkr/abyss/helper/MainActivity;->root:Landroid/widget/LinearLayout;
+ 
+     invoke-virtual {p0, p1}, Lkr/abyss/helper/MainActivity;->setContentView(Landroid/view/View;)V
++    invoke-static {p0, p1}, Lkr/abyss/helper/Learn;->menu(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+ 
+     iget-object p1, p0, Lkr/abyss/helper/MainActivity;->root:Landroid/widget/LinearLayout;
+ 
+@@ -5513,7 +5514,7 @@
+     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+ 
+     .line 97
+-    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.73"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.75"
+ 
+     const/16 v3, 0xb
+ 
+@@ -6739,3 +6740,10 @@
+     :cond_0
+     return-void
+ .end method
++
++.method protected onActivityResult(IILandroid/content/Intent;)V
++    .locals 0
++    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
++    invoke-static {p0, p1, p2, p3}, Lkr/abyss/helper/Learn;->result(Landroid/app/Activity;IILandroid/content/Intent;)V
++    return-void
++.end method
+--- a/smali/kr/abyss/helper/MacroService.smali
++++ b/smali/kr/abyss/helper/MacroService.smali
+@@ -5116,6 +5116,7 @@
+ 
+     .line 251
+     iget-object v0, p0, Lkr/abyss/helper/MacroService;->controls:Landroid/widget/LinearLayout;
++    invoke-static {p0, v0}, Lkr/abyss/helper/Learn;->attach(Lkr/abyss/helper/MacroService;Landroid/widget/LinearLayout;)V
+ 
+     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->setVisibility(I)V
+ 
+--- a/smali/kr/abyss/helper/ReleaseInfo.smali
++++ b/smali/kr/abyss/helper/ReleaseInfo.smali
+@@ -4,9 +4,9 @@
+ 
+ 
+ # static fields
+-.field public static final CODE:I = 0x5e
+-
+-.field public static final VERSION:Ljava/lang/String; = "1.2.73"
++.field public static final CODE:I = 0x60
++
++.field public static final VERSION:Ljava/lang/String; = "1.2.75"
+ 
+ 
+ # instance fields
+@@ -304,9 +304,9 @@
+ 
+     move-result-object v8
+ 
+-    const/16 v1, 0x5e
+-
+-    const-string v2, "1.2.73"
++    const/16 v1, 0x60
++
++    const-string v2, "1.2.75"
+ 
+     const-string v3, "improvement"
+ 
