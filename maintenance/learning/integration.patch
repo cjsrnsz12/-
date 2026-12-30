@@ -13,7 +13,7 @@
  
      .line 97
 -    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.73"
-+    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.74"
++    const-string v0, "\ub0d0\ud06c\ub85c  \u00b7  v1.2.75"
  
      const/16 v3, 0xb
  
@@ -47,9 +47,9 @@
 -.field public static final CODE:I = 0x5e
 -
 -.field public static final VERSION:Ljava/lang/String; = "1.2.73"
-+.field public static final CODE:I = 0x5f
++.field public static final CODE:I = 0x60
 +
-+.field public static final VERSION:Ljava/lang/String; = "1.2.74"
++.field public static final VERSION:Ljava/lang/String; = "1.2.75"
  
  
  # instance fields
@@ -60,9 +60,9 @@
 -    const/16 v1, 0x5e
 -
 -    const-string v2, "1.2.73"
-+    const/16 v1, 0x5f
++    const/16 v1, 0x60
 +
-+    const-string v2, "1.2.74"
++    const-string v2, "1.2.75"
  
      const-string v3, "improvement"
  
