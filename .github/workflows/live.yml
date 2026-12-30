@@ -1,0 +1,24 @@
+name: Publish Android live avoidance
+on:
+  push:
+    branches: [publish/live-1.2.76]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Test live policy
+        run: |
+          cd release-parts/source/live
+          javac -d "$RUNNER_TEMP" LearnJudge.java LearnWeights.java Check.java
+          python3 test.py
+      - name: Verify signed APK and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python release-parts/publish.py
