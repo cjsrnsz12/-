@@ -1,17 +1,18 @@
 {
-  "versionCode": 97,
-  "versionName": "1.2.76",
-  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.76/Nyacro-1.2.76.apk",
-  "releaseType": "improvement",
-  "updateType": "improvement",
-  "headline": "AI 전투 회피 · 실시간 판단",
+  "versionCode": 98,
+  "versionName": "1.2.77",
+  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.77/Nyacro-1.2.77.apk",
+  "releaseType": "fix",
+  "updateType": "fix",
+  "headline": "시작 직후 강제 종료 수정",
   "features": [],
   "highlights": [
-    "매크로 전투 중 선택형 회피",
-    "가상 장판으로 학습한 8방향 모델 탑재",
-    "실시간 판단 화면 및 입력 저장 안 함"
+    "시작 직후 강제 종료 오류 수정",
+    "어비스 시즌2·3 목록 이동 처리 누락 보완"
   ],
   "improvements": [],
-  "fixes": [],
-  "releaseNotes": "1.2.76 · AI 전투 회피 (시험)\n앱의 AI 전투 회피를 켜면 전투 중 붉은 영역을 감지해 왼쪽 아래 조이스틱을 짧게 움직입니다. 기본 꺼짐입니다.\n직접 플레이용 실시간 판단은 Android 14 이상에서 사용할 수 있습니다. 화면과 조작은 별도로 저장하지 않습니다. 기존 기록은 유지됩니다.\n붉은 스킬을 오인할 수 있습니다. 실기기 미검증입니다."
+  "fixes": [
+    "시즌3 목록 이동 판단에 필요한 내부 필드 누락 수정"
+  ],
+  "releaseNotes": "🐱 냐크로 모바일 업데이트 · v1.2.77\n\n- 시작 직후 강제 종료되는 오류 수정\n\n- 어비스 시즌2·3 목록 이동 처리 누락 보완"
 }
