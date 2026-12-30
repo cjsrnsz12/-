@@ -1,0 +1,11 @@
+--- a/smali/kr/abyss/helper/Engine$Facts.smali
++++ b/smali/kr/abyss/helper/Engine$Facts.smali
+@@ -71,6 +71,8 @@
+ 
+ .field season2Scroll:Z
+ 
++.field season3Scroll:Z
++
+ .field public skillBar:Z
+ 
+ .field public skip:Z
