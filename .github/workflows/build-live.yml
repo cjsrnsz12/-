@@ -1,0 +1,35 @@
+name: Verify live model and prepare Android package
+on:
+  push:
+    branches: ['build/live-1.2.76*']
+    paths-ignore: ['aligned-delta.txt']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test judgement
+        run: |
+          cd maintenance/live
+          javac -d "$RUNNER_TEMP" LearnJudge.java LearnWeights.java Check.java
+          python3 test.py
+      - name: Rebuild and inspect
+        run: |
+          set -e
+          export APKTOOL="$RUNNER_TEMP/apktool.jar"
+          curl -fsSL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar -o "$APKTOOL"
+          cp AbyssHelper-latest.apk maintenance/live/base.dat
+          bash maintenance/live/build.sh
+          cd maintenance/live
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging aligned.apk | head -1
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 aligned.apk
+          python3 delta.py
+          cd ../..
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add aligned-delta.txt
+          git commit -m 'Store reviewed unsigned APK delta for offline release signing'
+          git push origin HEAD
