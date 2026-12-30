@@ -1,16 +1,16 @@
 {
-  "versionCode": 95,
-  "versionName": "1.2.74",
-  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.74/Nyacro-1.2.74.apk",
+  "versionCode": 96,
+  "versionName": "1.2.75",
+  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.75/Nyacro-1.2.75.apk",
   "releaseType": "improvement",
   "updateType": "improvement",
-  "headline": "학습 녹화 시험 기능",
+  "headline": "학습 보관함 · 자동 장면 저장",
   "features": [],
   "highlights": [
-    "Android 14 이상 게임 창 연속 이미지 저장",
-    "학습 보관함 ZIP 내보내기 및 삭제"
+    "주요 변화 전후 최대 3초 저장",
+    "중복 화면 제외 및 자동 기록 300MB 제한"
   ],
   "improvements": [],
   "fixes": [],
-  "releaseNotes": "1.2.74 · 학습 녹화 (시험 기능)\nAndroid 14 이상에서 학습 보관함 → 화면 저장 허용 후 게임 조작창의 학습 녹화 버튼을 사용하세요.\n채팅·닉네임이 포함될 수 있습니다. 채팅 전 일시정지하세요. 터치 좌표 기록·자동 전송·AI 훈련은 포함하지 않습니다. 실기기 미검증."
+  "releaseNotes": "1.2.75 · 자동 장면 저장\nAndroid 14 이상에서 학습 보관함 → 자동 분석 허용하기를 선택하세요. 직접 플레이 중 붉은 영역 증가·화면 급변 전후 최대 3초를 기기에 저장합니다. 새 자동 기록은 300MB를 초과하면 오래된 순으로 삭제하며 기존 녹화는 유지합니다. 채팅 전 일시정지하세요. 터치 기록·외부 전송·모델 훈련은 없습니다."
 }
