@@ -1,18 +1,20 @@
 {
-  "versionCode": 98,
-  "versionName": "1.2.77",
-  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.77/Nyacro-1.2.77.apk",
-  "releaseType": "fix",
-  "updateType": "fix",
-  "headline": "시작 직후 강제 종료 수정",
+  "versionCode": 99,
+  "versionName": "1.2.78",
+  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.78/Nyacro-1.2.78.apk",
+  "releaseType": "improvement",
+  "updateType": "improvement",
+  "headline": "태블릿 화면 검사 최적화",
   "features": [],
   "highlights": [
-    "시작 직후 강제 종료 오류 수정",
-    "어비스 시즌2·3 목록 이동 처리 누락 보완"
+    "태블릿 화면 영역 검사 중복 읽기 감소",
+    "정지·재시작 후 무효 캡처 조기 정리",
+    "화면 검사 캐시 재사용 및 용량 제한"
   ],
-  "improvements": [],
-  "fixes": [
-    "시즌3 목록 이동 판단에 필요한 내부 필드 누락 수정"
+  "improvements": [
+    "화면 영역 검사에 작업 스레드별 최대400KiB 행 캐시 사용",
+    "무효 캡처는 이미지 복사 전에 정리"
   ],
-  "releaseNotes": "🐱 냐크로 모바일 업데이트 · v1.2.77\n\n- 시작 직후 강제 종료되는 오류 수정\n\n- 어비스 시즌2·3 목록 이동 처리 누락 보완"
+  "fixes": [],
+  "releaseNotes": "🐱 냐크로 모바일 업데이트 · v1.2.78\n\n- 태블릿 화면 영역 검사 중복 읽기 감소\n\n- 정지·재시작 후 불필요한 화면 복사 생략\n\n- 화면 검사 캐시 재사용 및 용량 제한 적용"
 }
