@@ -1,0 +1,29 @@
+name: Publish verified Nyacro Android 1.2.80
+on:
+  push:
+    branches: [release/android-1280]
+    paths: [release.delta]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore signed APK and compare certificate
+        run: |
+          python3 restore.py
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs AbyssHelper-latest.apk > original.txt
+          "$signer" verify --print-certs Nyacro-1.2.80.apk > release.txt
+          diff <(grep 'certificate SHA-256 digest:' original.txt) <(grep 'certificate SHA-256 digest:' release.txt)
+          grep 'certificate SHA-256 digest:' release.txt
+      - name: Stage exact tested file and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp Nyacro-1.2.80.apk AbyssHelper-latest.apk
+          git add -f AbyssHelper-latest.apk
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage signed Nyacro Android 1.2.80'
+          git push origin HEAD:refs/heads/release/android-1280
+          gh release create v1.2.80 Nyacro-1.2.80.apk --target "$(git rev-parse HEAD)" --title '냐크로 모바일 1.2.80' --notes-file release-ko.md --latest
