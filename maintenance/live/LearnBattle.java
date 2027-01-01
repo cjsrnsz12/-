@@ -16,6 +16,11 @@ final class LearnBattle {
   b.setText("AI 전투 회피 · 가상 학습 모델 (시험)");
   b.setChecked(p.getBoolean("battleV1",false));
   row.addView(b,-1,-2);
+  CheckBox ring=new CheckBox(a);
+  ring.setText("환영의 닻 황금 고리 집결 (회피 켜짐 필요 · 구역 오인 주의)");
+  ring.setChecked(p.getBoolean("stackTrial",false));
+  ring.setOnClickListener(v->p.edit().putBoolean("stackTrial",ring.isChecked()).apply());
+  row.addView(ring,-1,-2);
   b.setOnClickListener(v->{
    if(!b.isChecked()){p.edit().putBoolean("battleV1",false).apply();return;}
    b.setChecked(false);
@@ -24,14 +29,16 @@ final class LearnBattle {
  }
  static boolean extend(Path p){if(!moving)return false;p.lineTo(endX,endY);return true;}
  static void abyss(MacroService s,Bitmap b,ScreenGeometry g,Engine.Facts f,String act){
-  run(s,b,g,act==null&&f.field&&f.skillBar&&!f.dead&&!f.revive&&!f.skip&&!f.clear&&!f.rewards&&!f.wipe&&!f.wipeDialog&&!f.mission&&!f.loading&&!f.party&&!f.overworld&&!f.menu&&!f.detail&&!f.rewardPanel);
+  run(s,b,g,s.engine!=null&&!s.engine.partyMember&&s.destination!=null&&"환영의닻".equals(s.destination.replace(" ","")),act==null&&f.field&&f.skillBar&&!f.dead&&!f.revive&&!f.skip&&!f.clear&&!f.rewards&&!f.wipe&&!f.wipeDialog&&!f.mission&&!f.loading&&!f.party&&!f.overworld&&!f.menu&&!f.detail&&!f.rewardPanel);
  }
  static void raid(MacroService s,Bitmap b,ScreenGeometry g,RaidEntryEngine.Facts f,String act){
-  run(s,b,g,act==null&&f.bossCombat&&f.skillBar&&!f.blocked&&!f.skip&&!f.completedQuest&&!f.rewards&&!f.wipe&&!f.wipeDialog&&!f.mission&&!f.overworld&&!f.menu&&!f.returnDialog);
+  run(s,b,g,false,act==null&&f.bossCombat&&f.skillBar&&!f.blocked&&!f.skip&&!f.completedQuest&&!f.rewards&&!f.wipe&&!f.wipeDialog&&!f.mission&&!f.overworld&&!f.menu&&!f.returnDialog);
  }
- static void run(MacroService s,Bitmap b,ScreenGeometry g,boolean eligible){
+ static void run(MacroService s,Bitmap b,ScreenGeometry g,boolean anchor,boolean eligible){
   try{
    long now=SystemClock.elapsedRealtime();
+   if(generation!=s.generation){judge=new LearnJudge();next=0;generation=s.generation;}
+   if(!eligible||!s.running||s.destroyed)judge.pending=-1;
    if(!eligible||!s.running||s.destroyed||now<next||!s.getSharedPreferences("lesson",0).getBoolean("battleV1",false)){judge.prev=-1;return;}
    if(generation!=s.generation||now-last>1500)judge.prev=-1;
    generation=s.generation;last=now;
@@ -41,14 +48,16 @@ final class LearnBattle {
    Bitmap mini=Bitmap.createScaledBitmap(square,41,41,true);
    int[] rgb=new int[1681];mini.getPixels(rgb,0,41,0,0,41,41);
    if(mini!=square)mini.recycle();square.recycle();
-   int i=judge.read(rgb);if(i<0||SystemClock.elapsedRealtime()-now>180)return;
+   judge.stack=anchor&&s.getSharedPreferences("lesson",0).getBoolean("stackTrial",false);
+   int i=judge.read(rgb,now);if(i<0||SystemClock.elapsedRealtime()-now>180)return;
    float width=g.right-g.left,height=g.bottom-g.top;
    if(width<200||height<200)return;
    float x=g.left+.14f*width,y=g.top+.77f*height;
    float d=(float)(.09*Math.min(width,height)/Math.hypot(LearnJudge.X[i],LearnJudge.Y[i]));
    endX=x+d*LearnJudge.X[i];endY=y+d*LearnJudge.Y[i];
    judge.prev=-1;next=now+1500;moving=true;
-   try{s.tap(x,y,"AI 회피 "+LearnJudge.arrows[i]);}finally{moving=false;}
+   try{s.tap(x,y,(judge.joining?"AI 집결 ":"AI 회피 ")+LearnJudge.arrows[i]);
+       if(!judge.joining){judge.pending=i;judge.sent=now;}}finally{moving=false;}
   }catch(RuntimeException e){judge.prev=-1;next=SystemClock.elapsedRealtime()+2500;}
  }
 }
