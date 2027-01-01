@@ -1,7 +1,7 @@
 from pathlib import Path
 import zipfile,struct,hashlib,sys
 base,dex,out=map(Path,sys.argv[1:])
-assert hashlib.sha256(base.read_bytes()).hexdigest()=='9bf9111e87ef63047c641c7106299f20475a610e80770eafcf96e87d1b75a132'
+assert hashlib.sha256(base.read_bytes()).hexdigest()=='1b1211b8328b08538e697566e25ba3d4440a5b409352134738c03830d85278fd'
 with zipfile.ZipFile(base) as src:
     raw=bytearray(src.read('AndroidManifest.xml'));at=8;strings=[];changed=0
     while at<len(raw):
@@ -13,15 +13,15 @@ with zipfile.ZipFile(base) as src:
                 pos=at+start+struct.unpack_from('<I',raw,at+header+4*i)[0]
                 n=struct.unpack_from('<H',raw,pos)[0];assert n<32768
                 strings.append(raw[pos+2:pos+2+n*2].decode('utf-16-le'))
-                if strings[-1]=='1.2.78':
-                    raw[pos+2:pos+2+n*2]='1.2.79'.encode('utf-16-le');changed+=1
+                if strings[-1]=='1.2.79':
+                    raw[pos+2:pos+2+n*2]='1.2.80'.encode('utf-16-le');changed+=1
         elif kind==0x102 and strings[struct.unpack_from('<I',raw,at+20)[0]]=='manifest':
             attrstart,attrsize,attrcount=struct.unpack_from('<HHH',raw,at+24)
             for i in range(attrcount):
                 pos=at+16+attrstart+attrsize*i
                 if strings[struct.unpack_from('<I',raw,pos+4)[0]]=='versionCode':
-                    assert struct.unpack_from('<I',raw,pos+16)[0]==99
-                    struct.pack_into('<I',raw,pos+16,100);changed+=1
+                    assert struct.unpack_from('<I',raw,pos+16)[0]==100
+                    struct.pack_into('<I',raw,pos+16,101);changed+=1
         at+=size
     assert changed==2
     with zipfile.ZipFile(out,'w') as out:

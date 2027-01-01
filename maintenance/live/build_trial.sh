@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Use only with the original 1.2.78 APK. No signing material required.
+# Use only with the original 1.2.79 APK. No signing material required.
 set -eu
 cd "$(dirname "$0")"
 : "${ANDROID_HOME:?Android SDK}" "${APKTOOL:?absolute path of apktool 2.12.1 jar}"
 base="../../AbyssHelper-latest.apk"
-echo "9bf9111e87ef63047c641c7106299f20475a610e80770eafcf96e87d1b75a132  $base" | sha256sum -c -
+echo "1b1211b8328b08538e697566e25ba3d4440a5b409352134738c03830d85278fd  $base" | sha256sum -c -
 work=$(mktemp -d)
 mkdir "$work/classes" "$work/dex"
 sdk="$ANDROID_HOME/platforms/android-35/android.jar"
@@ -19,7 +19,7 @@ java -jar "$APKTOOL" d -r "$work/addon.apk" -o "$work/add"
 d=smali/kr/abyss/helper
 rm -f "$work/base/$d"/Learn{Battle,Judge,Weights,Ring}*.smali
 cp "$work/add/$d/"*.smali "$work/base/$d/"
-sed -i 's/1\.2\.78/1.2.79/g;s/0x63$/0x64/' "$work/base/$d"/{MainActivity,ReleaseInfo}.smali
+sed -i 's/1\.2\.79/1.2.80/g;s/0x64$/0x65/' "$work/base/$d"/{MainActivity,ReleaseInfo}.smali
 java -jar "$APKTOOL" b "$work/base" -o "$work/merged.apk"
 java -jar "$APKTOOL" d -r "$work/merged.apk" -o "$work/final"
 python3 verify_trial.py "$work/final/smali"
