@@ -1,21 +1,18 @@
 {
-  "versionCode": 102,
-  "versionName": "1.2.81",
-  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.81/Nyacro-1.2.81.apk",
-  "releaseType": "improvement",
-  "updateType": "improvement",
-  "headline": "시즌3 어비스 입문 난이도 추가",
-  "features": [
-    "시즌3 세 던전 입문 난이도 선택 지원"
-  ],
+  "versionCode": 103,
+  "versionName": "1.2.82",
+  "apkUrl": "https://github.com/cjsrnsz12/-/releases/download/v1.2.82/Nyacro-1.2.82.apk",
+  "releaseType": "fix",
+  "updateType": "fix",
+  "headline": "시즌3 입문 선택 후 입장 수정",
+  "features": [],
   "highlights": [
-    "시즌3 어비스 입문 난이도 추가",
-    "입문·어려움 선택 및 설정 저장 지원",
-    "선택한 난이도로 입장·재입장 반복 지원"
+    "입문 선택 후 입장하지 못하던 문제 수정",
+    "보라색 난이도 선택 테두리 인식 보완"
   ],
-  "improvements": [
-    "시즌2와 시즌3 난이도 설정을 별도로 유지"
+  "improvements": [],
+  "fixes": [
+    "보라색 입문 선택 표시를 놓쳐 반복 클릭하던 문제 수정"
   ],
-  "fixes": [],
-  "releaseNotes": "🐱 냐크로 모바일 업데이트 · v1.2.81\n\n- 시즌3 어비스 입문 난이도 추가\n\n- 입문·어려움 선택 및 설정 저장 지원\n\n- 선택한 난이도로 입장·재입장 반복 지원"
+  "releaseNotes": "🐱 냐크로 모바일 업데이트 · v1.2.82\n\n- 입문 선택 후 입장하지 못하던 문제 수정\n\n- 보라색 난이도 선택 테두리 인식 보완"
 }
