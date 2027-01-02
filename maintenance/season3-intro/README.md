@@ -1,3 +1,44 @@
+# 1.2.82 보라색 입문 선택 표시 수정
+
+사용자 사진에서 선택된 입문 탭의 테두리는 보라색입니다.1.2.81은 amber 색상만
+확인해 이미 선택된 입문을 계속 클릭했습니다. 첨부 사진의 실제 픽셀과 제어한 OCR
+영역을 사용한 JVM 검사에서 1.2.81의 반복 DIFFICULTY/입장 대기를 재현했습니다.
+
+Season3Entry.read는 기존 amber 검사에 Season3Selection.purple을 추가합니다.
+두 난이도 문구와 순서·실제 OCR 영역 확인은 그대로입니다. OCR 글자 높이에 따라
+라벨 위·아래 테두리를 탐색하고 각 방향5개 표본 중3개 이상에서 밝은 보라색과
+양쪽 이웃 대비(blue32이상)를 함께 확인합니다. 단색 보라색 채움/배경·글자만의
+보라색·한쪽 테두리·흰/빨간 테두리는 선택으로 인정하지 않습니다. 전체 화면을
+보라색으로 판단하거나 좌표를 고정하지 않습니다. 기존 픽셀 캐시만 읽고 새 이미지
+생성·전송·저장·권한은 추가하지 않습니다.
+
+SelectionTest591개는 사용자 사진 픽셀과 제어 OCR,5개 분석 너비/좌표 흔들림,
+세 던전·솔로반복/파티재입장,합성 음성 조건,기존 전체 상세 화면 인식 및 ENTER
+좌표를 검사합니다. 선택한 입문은true,같은 사진의 미선택 어려움은false입니다.
+기존 반영 대기와 연속 확인을 거친 ENTER를 확인했습니다. IntroTest410개와
+EngineScrollTest17개도 통과했습니다. OCR 자체와 실기기 터치는 미검증입니다.
+
+사용자 사진은 테스트용 로컬 파일로만 사용하며 저장소에 올리지 않습니다.
+WebP 형식은 픽셀을 바꾸지 않고 임시 PNG 컨테이너로 변환해 ImageIO에 전달합니다.
+원본 사진을 테스트와 함께 제공할 때 SelectionTest IMAGE.png baseline을 원본
+1.2.81 테스트JAR로 실행하면 같은 반복 클릭을 재현하고,수정JAR로 실행하면
+591개 검사를 통과해야 합니다. tests의 OCR/Android 대역은 실제 ML Kit 검사가 아닙니다.
+
+1.2.81 원본을 분해하고 현재 Season3Entry.java/Season3Selection.java를 Android35,
+Java11 타겟으로 컴파일합니다. D8 min-api30에는 해당 helper들만 넣습니다.
+컴파일용 Vision/FramePixels/MainActivity 등 대역은 APK에 넣지 않습니다.
+helper smali만 교체하고 patch82.py를 적용한 뒤 apktool2.12.1 b -na -api30으로
+조립합니다. package82.py와zipalign -P16,기존키 서명을 사용합니다.
+SelectionReframe은 테스트용 JVM stack map만 계산하며 APK에는 포함하지 않습니다.
+
+최종 변경은 Season3Entry,MainActivity/ReleaseInfo버전 및 신규Season3Selection뿐입니다.
+Engine·클릭·OCR문구·입장/부활/보상/재입장·시즌2·레이드·AI·최적화 코드는 보존합니다.
+최종 DEX 재분해/연결 검사,manifest1.2.82/code103,기존 인증서·16KB ZIP 정렬,
+다른DEX·리소스·음원·권한 보존을 검증합니다.
+
+아래1.2.81 내용과 connect.py/package.py는 당시 연결/포장 기록이며,현재 재빌드는
+patch82.py/package82.py를 사용하세요.
+
 # 1.2.81 시즌3 어비스 입문 난이도
 
 해저에 버려진 신전·환영의 닻·진홍의 요람의 고정 ‘어려움’ 표시를 기존

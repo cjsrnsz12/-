@@ -30,6 +30,6 @@ final class Season3Entry {
         // On season 3 only, the existing per-capture flag carries the saved intro choice.
         Rect target=vision.hard2?intro:hard;
         vision.bind("DIFFICULTY",target);
-        if(AbyssEntryVision.around(vision,target,4)>.11f)facts.difficulty=true;
+        if(AbyssEntryVision.around(vision,target,4)>.11f||Season3Selection.purple(vision,target))facts.difficulty=true;
     }
 }
